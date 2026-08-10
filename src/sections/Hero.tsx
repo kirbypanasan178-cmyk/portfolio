@@ -2,41 +2,13 @@
 "use client";
 
 import profilePicture from "../assets/Profile_Picture.png";
+import { FileIcon, GithubIcon, LinkedinIcon, MailIcon, MapPinIcon } from "../components/icons/HeroIcon";
 import "../css/Hero.css";
 
-const MapPinIcon = ({ className }: { className?: string }) => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className={className}>
-    <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
-    <circle cx="12" cy="10" r="3" />
-  </svg>
-);
-
-const MailIcon = ({ className }: { className?: string }) => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className={className}>
-    <rect x="3" y="5" width="18" height="14" rx="2" />
-    <path d="m3 7 9 6 9-6" />
-  </svg>
-);
-
-const GithubIcon = ({ className }: { className?: string }) => (
-  <svg viewBox="0 0 24 24" fill="currentColor" className={className}>
-    <path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49 0-.24-.01-.88-.01-1.72-2.78.62-3.37-1.37-3.37-1.37-.46-1.19-1.11-1.51-1.11-1.51-.91-.63.07-.62.07-.62 1 .07 1.53 1.05 1.53 1.05.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.13-4.56-5.03 0-1.11.39-2.02 1.03-2.73-.1-.26-.45-1.31.1-2.72 0 0 .84-.27 2.75 1.05a9.3 9.3 0 0 1 5 0c1.91-1.32 2.75-1.05 2.75-1.05.55 1.41.2 2.46.1 2.72.64.71 1.03 1.62 1.03 2.73 0 3.91-2.34 4.77-4.57 5.02.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.81 0 .27.18.6.69.49A10.26 10.26 0 0 0 22 12.25C22 6.58 17.52 2 12 2Z" />
-  </svg>
-);
-
-const LinkedinIcon = ({ className }: { className?: string }) => (
-  <svg viewBox="0 0 24 24" fill="currentColor" className={className}>
-    <path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45Z" />
-  </svg>
-);
-
-const FileIcon = ({ className }: { className?: string }) => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className={className}>
-    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" />
-    <path d="M14 2v6h6" />
-    <path d="M9 13h6M9 17h6" />
-  </svg>
-);
+// Same Gmail compose link used in ConnectModal, so "Email Me" behaves
+// consistently everywhere instead of triggering the OS mailto app-picker.
+const EMAIL_LINK =
+  "https://mail.google.com/mail/?view=cm&fs=1&to=kirbypanasan178%40gmail.com&su=Let%27s+Connect&body=Hi%2C+I%27d+like+to+get+in+touch+about...";
 
 export const Hero = () => {
   return (
@@ -80,14 +52,16 @@ export const Hero = () => {
 
         <div className="mt-2 flex flex-wrap items-center justify-center gap-3">
           <a
-            href="mailto:kirbypanasan178@gmail.com"
+            href={EMAIL_LINK}
+            target="_blank"
+            rel="noopener noreferrer"
             className="hero-cta inline-flex items-center gap-2 rounded-full bg-emerald-600 px-6 py-3 text-sm font-medium text-white"
           >
             <MailIcon className="h-4 w-4" />
             Email Me
           </a>
           <a
-            href="https://github.com/YOUR_USERNAME"
+            href="https://github.com/kirbypanasan178-cmyk"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="GitHub"
@@ -95,8 +69,8 @@ export const Hero = () => {
           >
             <GithubIcon className="h-4 w-4" />
           </a>
-<a
-            href="https://linkedin.com/in/YOUR_USERNAME"
+          <a
+            href="https://www.linkedin.com/in/kirby-john-panasan-a67172339/"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="LinkedIn"

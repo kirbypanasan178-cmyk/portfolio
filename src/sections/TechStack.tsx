@@ -9,6 +9,8 @@ import {
   SiRedux,
   SiRedis,
   SiJest,
+  SiSharp,
+  SiDotnet,
 } from "react-icons/si";
 
 const CodeTagIcon = ({ className }: { className?: string }) => (
@@ -33,6 +35,8 @@ const techStack: Tech[] = [
   { name: "Redux Toolkit", Icon: SiRedux, color: "#764ABC" },
   { name: "Redis", Icon: SiRedis, color: "#DC382D" },
   { name: "Jest", Icon: SiJest, color: "#C21325" },
+  { name: "C#", Icon: SiSharp, color: "#239120" },
+  { name: ".NET MAUI", Icon: SiDotnet, color: "#512BD4" },
 ];
 
 export const TechStack = () => {

@@ -3,6 +3,7 @@
 
 import { useState, useEffect } from "react";
 import "../css/Navbar.css";
+import ConnectModal from "../components/modal/ConnectModal";
 
 const CodeTagIcon = ({ className }: { className?: string }) => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round" className={className}>
@@ -44,6 +45,7 @@ export const Navbar = () => {
   const [isDark, setIsDark] = useState(false);
   const [activeHref, setActiveHref] = useState("#about");
   const [scrolled, setScrolled] = useState(false);
+  const [isModalOpen, setIsModalOpen] = useState(false);
 
   useEffect(() => {
     const stored = localStorage.getItem("theme");
@@ -109,15 +111,17 @@ export const Navbar = () => {
             <MoonIcon className={`navbar-icon-layer navbar-icon-moon h-4 w-4 ${isDark ? "navbar-icon-visible" : ""}`} />
           </button>
 
-<a
-            href="#contact"
+          <button
+            onClick={() => setIsModalOpen(true)}
             className="navbar-cta inline-flex items-center gap-1.5 rounded-full bg-emerald-600 px-4 py-2 text-sm font-medium text-white"
           >
             <SendIcon className="h-3.5 w-3.5" />
             Let's Connect
-          </a>
+          </button>
         </div>
       </div>
+
+      <ConnectModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
     </header>
   );
 };
