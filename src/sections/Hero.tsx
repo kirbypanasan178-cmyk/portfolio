@@ -12,7 +12,7 @@ const EMAIL_LINK =
 
 export const Hero = () => {
   return (
-    <div className="hero-card flex flex-col items-center gap-8 rounded-3xl border border-gray-200 bg-white p-8 dark:border-gray-800 dark:bg-gray-900 sm:flex-row sm:items-center sm:p-12 lg:p-14">
+    <div className="hero-card reveal-on-mount flex flex-col items-center gap-8 rounded-3xl border border-gray-200 bg-white p-8 dark:border-gray-800 dark:bg-gray-900 sm:flex-row sm:items-center sm:p-12 lg:p-14">
       <div className="hero-avatar-wrap relative shrink-0">
         <span className="hero-dot-pattern" aria-hidden="true" />
         <span className="hero-glow" aria-hidden="true" />
@@ -27,19 +27,19 @@ export const Hero = () => {
       </div>
 
       <div className="flex flex-col items-center gap-3 text-center sm:items-start sm:text-left">
-        <h1 className="text-3xl font-bold tracking-tight text-gray-900 dark:text-gray-50 sm:text-4xl lg:text-5xl">
+        <h1 className="hero-row hero-row-d1 text-3xl font-bold tracking-tight text-gray-900 dark:text-gray-50 sm:text-4xl lg:text-5xl">
           Kirby John Panasan
         </h1>
-        <p className="text-lg font-semibold text-emerald-600 dark:text-emerald-400 sm:text-xl">
+        <p className="hero-row hero-row-d2 text-lg font-semibold text-emerald-600 dark:text-emerald-400 sm:text-xl">
           Full-stack Developer
         </p>
-        <p className="max-w-lg text-base leading-relaxed text-gray-500 dark:text-gray-400">
+        <p className="hero-row hero-row-d3 max-w-lg text-base leading-relaxed text-gray-500 dark:text-gray-400">
           I build fast, secure, and scalable web applications using the
           MERN stack. Passionate about clean code, performance, and
           creating real-world solutions that make an impact.
         </p>
 
-        <div className="flex flex-wrap items-center justify-center gap-4 text-sm text-gray-500 dark:text-gray-400">
+        <div className="hero-row hero-row-d4 flex flex-wrap items-center justify-center gap-4 text-sm text-gray-500 dark:text-gray-400">
           <span className="flex items-center gap-1.5">
             <MapPinIcon className="h-4 w-4" />
             Davao City, Philippines
@@ -50,7 +50,7 @@ export const Hero = () => {
           </span>
         </div>
 
-        <div className="mt-2 flex flex-wrap items-center justify-center gap-3">
+        <div className="hero-row hero-row-d5 mt-2 flex flex-wrap items-center justify-center gap-3">
           <a
             href={EMAIL_LINK}
             target="_blank"

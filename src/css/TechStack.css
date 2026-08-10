@@ -26,3 +26,38 @@
 .techstack-item:hover .techstack-icon {
     transform: scale(1.1);
 }
+
+/* ============================================================
+   First-render entrance animation
+   One-time sequence on initial mount: the card fades/scales in,
+   then each icon tile pops in one after another (delay set inline
+   per-item from TechStack.tsx, based on index). Classes are static
+   in JSX, not toggled by state, so this plays once and never
+   replays on re-render.
+   ============================================================ */
+
+@keyframes techstack-card-fade-in {
+    from { opacity: 0; transform: translateY(10px) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.techstack-card--intro {
+    animation: techstack-card-fade-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes techstack-item-pop-in {
+    from { opacity: 0; transform: translateY(6px) scale(0.95); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.techstack-item--intro {
+    opacity: 0;
+    animation: techstack-item-pop-in 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .techstack-card--intro,
+    .techstack-item--intro {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+    }
+}

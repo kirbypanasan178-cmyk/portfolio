@@ -1,6 +1,7 @@
 // AboutMe.tsx
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import "../css/About.css";
 
 const UserIcon = ({ className }: { className?: string }) => (
@@ -11,8 +12,35 @@ const UserIcon = ({ className }: { className?: string }) => (
 );
 
 export const About = () => {
+  const cardRef = useRef<HTMLDivElement>(null);
+  const [isVisible, setIsVisible] = useState(false);
+
+  useEffect(() => {
+    const node = cardRef.current;
+    if (!node) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+          observer.unobserve(entry.target);
+        }
+      },
+      { threshold: 0.2, rootMargin: "0px 0px -60px 0px" }
+    );
+
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <div id="about" className="about-card h-full rounded-2xl border border-gray-200 bg-white p-5 dark:border-gray-800 dark:bg-gray-900 sm:p-6">
+    <div
+      id="about"
+      ref={cardRef}
+      className={`about-card h-full rounded-2xl border border-gray-200 bg-white p-5 dark:border-gray-800 dark:bg-gray-900 sm:p-6 ${
+        isVisible ? "about-card--visible" : ""
+      }`}
+    >
       <p className="mb-3 flex items-center gap-2 font-bold text-gray-900 dark:text-gray-50">
         <UserIcon className="about-icon h-4 w-4 text-emerald-600 dark:text-emerald-400" />
         About Me
@@ -36,11 +64,11 @@ export const About = () => {
           go, not after.
         </p>
         <p className="about-para">
-          As a Computer Engineering student, I'm always looking for 
-          opportunities to grow as a software developer and 
-           to meaningful projects. I'm eager to collaborate with teams, 
-           learn from experienced professionals, and create applications 
-           that deliver real value to users and businesses.
+          As a Computer Engineering student, I'm always looking for
+          opportunities to grow as a software developer and
+          to meaningful projects. I'm eager to collaborate with teams,
+          learn from experienced professionals, and create applications
+          that deliver real value to users and businesses.
         </p>
       </div>
     </div>

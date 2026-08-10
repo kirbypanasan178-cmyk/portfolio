@@ -41,17 +41,18 @@ const techStack: Tech[] = [
 
 export const TechStack = () => {
   return (
-    <div className="techstack-card rounded-2xl border border-gray-200 bg-white p-5 dark:border-gray-800 dark:bg-gray-900 sm:p-6">
+    <div className="techstack-card techstack-card--intro rounded-2xl border border-gray-200 bg-white p-5 dark:border-gray-800 dark:bg-gray-900 sm:p-6">
       <p className="mb-4 flex items-center gap-2 font-bold text-gray-900 dark:text-gray-50">
         <CodeTagIcon className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
         Tech Stack
       </p>
 
       <div className="grid grid-cols-4 gap-3 sm:grid-cols-8">
-        {techStack.map((tech) => (
+        {techStack.map((tech, index) => (
           <div
             key={tech.name}
-            className="techstack-item flex flex-col items-center justify-center gap-2 rounded-xl border border-gray-100 bg-white px-2 py-4 dark:border-gray-800 dark:bg-gray-800/50"
+            className="techstack-item techstack-item--intro flex flex-col items-center justify-center gap-2 rounded-xl border border-gray-100 bg-white px-2 py-4 dark:border-gray-800 dark:bg-gray-800/50"
+            style={{ animationDelay: `${120 + index * 45}ms` }}
           >
             <tech.Icon className="techstack-icon h-6 w-6" style={{ color: tech.color }} />
             <span className="text-center text-[11px] font-medium leading-tight text-gray-600 dark:text-gray-400">

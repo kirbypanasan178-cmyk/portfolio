@@ -67,13 +67,16 @@ export const Navbar = () => {
   };
 
   return (
+    // navbar--intro plays once on initial mount (keyframe animation with
+    // fill-mode "both") — it's a static class, not toggled by state, so it
+    // never replays on re-render (theme change, scroll, etc).
     <header
-      className={`navbar sticky top-0 z-40 border-b bg-white/90 backdrop-blur transition-colors dark:bg-gray-950/90 ${
+      className={`navbar navbar--intro sticky top-0 z-40 border-b bg-white/90 backdrop-blur transition-colors dark:bg-gray-950/90 ${
         scrolled ? "border-gray-200 dark:border-gray-800" : "border-transparent"
       }`}
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
-        <a href="#top" className="flex items-center gap-2">
+        <a href="#top" className="navbar-logo-intro flex items-center gap-2">
           <CodeTagIcon className="h-5 w-5 text-emerald-600 dark:text-emerald-400" />
           <span className="text-base font-bold text-gray-900 dark:text-gray-50">
             Kirby Panasan
@@ -86,7 +89,7 @@ export const Navbar = () => {
               key={link.href}
               href={link.href}
               onClick={() => setActiveHref(link.href)}
-              className={`navbar-link relative text-sm font-medium transition-colors ${
+              className={`navbar-link navbar-link-intro relative text-sm font-medium transition-colors ${
                 activeHref === link.href
                   ? "text-emerald-600 dark:text-emerald-400"
                   : "text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-100"
@@ -100,7 +103,7 @@ export const Navbar = () => {
           ))}
         </nav>
 
-        <div className="flex items-center gap-2.5">
+        <div className="navbar-controls-intro flex items-center gap-2.5">
           <button
             type="button"
             onClick={toggleTheme}

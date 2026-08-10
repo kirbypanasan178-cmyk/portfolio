@@ -1,7 +1,7 @@
 // Experience.tsx
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import "../css/Timeline.css";
 
 const CalendarIcon = ({ className }: { className?: string }) => (
@@ -31,14 +31,40 @@ const experience: Entry[] = [
 
 export const Experience = () => {
   const [isLoading, setIsLoading] = useState(true);
+  const [isVisible, setIsVisible] = useState(false);
+  const cardRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const timer = setTimeout(() => setIsLoading(false), 500);
     return () => clearTimeout(timer);
   }, []);
 
+  useEffect(() => {
+    const node = cardRef.current;
+    if (!node) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+          observer.unobserve(entry.target);
+        }
+      },
+      { threshold: 0.2, rootMargin: "0px 0px -60px 0px" }
+    );
+
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <div id="experience" className="tl-card rounded-2xl border border-gray-200 bg-white p-5 dark:border-gray-800 dark:bg-gray-900 sm:p-6">
+    <div
+      id="experience"
+      ref={cardRef}
+      className={`tl-card rounded-2xl border border-gray-200 bg-white p-5 dark:border-gray-800 dark:bg-gray-900 sm:p-6 ${
+        isVisible ? "tl-card--visible" : ""
+      }`}
+    >
       <p className="mb-4 flex items-center gap-2 font-bold text-gray-900 dark:text-gray-50">
         <CalendarIcon className="tl-icon h-4 w-4 text-emerald-600 dark:text-emerald-400" />
         Experience
@@ -60,17 +86,17 @@ export const Experience = () => {
               )}
             </div>
             <div className={i < experience.length - 1 ? "pb-4" : ""}>
-              <span className="text-xs font-medium text-emerald-600 dark:text-emerald-400">
+              <span className="tl-line-item text-xs font-medium text-emerald-600 dark:text-emerald-400">
                 {entry.period}
               </span>
-              <p className="mt-0.5 text-sm font-bold text-gray-900 dark:text-gray-50">
+              <p className="tl-line-item mt-0.5 text-sm font-bold text-gray-900 dark:text-gray-50">
                 {entry.title}
               </p>
               {entry.subtitle && (
-                <p className="text-sm text-gray-500 dark:text-gray-400">{entry.subtitle}</p>
+                <p className="tl-line-item text-sm text-gray-500 dark:text-gray-400">{entry.subtitle}</p>
               )}
               {entry.description && (
-                <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">{entry.description}</p>
+                <p className="tl-line-item mt-1 text-sm text-gray-500 dark:text-gray-400">{entry.description}</p>
               )}
             </div>
           </div>

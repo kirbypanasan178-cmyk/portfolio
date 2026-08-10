@@ -45,3 +45,72 @@
     background-color: #059669;
     box-shadow: 0 6px 16px -6px rgba(16, 185, 129, 0.45);
 }
+
+/* ============================================================
+   APPEND THIS TO YOUR EXISTING Navbar.css
+   One-time entrance animation for initial page load. All classes
+   below are new (navbar--intro, navbar-logo-intro, navbar-link-intro,
+   navbar-controls-intro) — nothing here overrides your existing
+   .navbar, .navbar-link, .navbar-icon-layer, .navbar-cta, etc. rules.
+   Every animation uses fill-mode "both" and is applied via a static
+   className (not toggled by React state), so it plays once on mount
+   and never replays on re-render (theme toggle, scroll, etc).
+   ============================================================ */
+
+/* Header: soft slide-down + fade as the whole navbar appears */
+@keyframes navbar-slide-down {
+    from { opacity: 0; transform: translateY(-16px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.navbar--intro {
+    animation: navbar-slide-down 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Logo: quick pop-in with a slight overshoot, first thing to draw the eye */
+@keyframes navbar-logo-pop {
+    0% { opacity: 0; transform: scale(0.85) translateX(-6px); }
+    60% { opacity: 1; transform: scale(1.06) translateX(0); }
+    100% { opacity: 1; transform: scale(1) translateX(0); }
+}
+.navbar-logo-intro {
+    animation: navbar-logo-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    animation-delay: 0.1s;
+}
+
+/* Nav links: staggered fade-up, one after another left to right */
+@keyframes navbar-link-fade-up {
+    from { opacity: 0; transform: translateY(-8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.navbar-link-intro {
+    animation: navbar-link-fade-up 0.4s ease both;
+}
+.navbar-link-intro:nth-child(1) { animation-delay: 0.16s; }
+.navbar-link-intro:nth-child(2) { animation-delay: 0.22s; }
+.navbar-link-intro:nth-child(3) { animation-delay: 0.28s; }
+.navbar-link-intro:nth-child(4) { animation-delay: 0.34s; }
+.navbar-link-intro:nth-child(5) { animation-delay: 0.40s; }
+.navbar-link-intro:nth-child(6) { animation-delay: 0.46s; }
+
+/* Right-side controls (theme toggle + CTA): slide in from the right last,
+   after the links have mostly settled */
+@keyframes navbar-controls-fade-in {
+    from { opacity: 0; transform: translateX(12px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+.navbar-controls-intro {
+    animation: navbar-controls-fade-in 0.45s ease both;
+    animation-delay: 0.4s;
+}
+
+/* Respect users who've asked for less motion */
+@media (prefers-reduced-motion: reduce) {
+    .navbar--intro,
+    .navbar-logo-intro,
+    .navbar-link-intro,
+    .navbar-controls-intro {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+    }
+}

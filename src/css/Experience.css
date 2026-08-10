@@ -1,81 +1,121 @@
-/* ---------- Entrance ---------- */
-@keyframes expFadeInUp {
-    from {
-        opacity: 0;
-        transform: translateY(14px) scale(0.98);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-    }
+/* ---------- Card entrance (scroll-triggered) ---------- */
+.tl-card {
+    opacity: 0;
+    transform: translateY(24px) scale(0.985);
+    transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+                box-shadow 0.3s ease;
 }
 
-.exp-card {
-    animation: expFadeInUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
-    transition: box-shadow 0.3s ease, transform 0.3s ease;
+.tl-card--visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
 }
 
-.exp-card:hover {
+.tl-card:hover {
     box-shadow: 0 8px 24px -8px rgba(0, 0, 0, 0.12);
-    transform: translateY(-2px);
 }
 
-.dark .exp-card:hover {
+.dark .tl-card:hover {
     box-shadow: 0 8px 24px -8px rgba(0, 0, 0, 0.5);
 }
 
 /* ---------- Header icon ---------- */
-@keyframes exp-icon-pop {
-    0% {
-        opacity: 0;
-        transform: scale(0.6) rotate(-8deg);
-    }
-    100% {
-        opacity: 1;
-        transform: scale(1) rotate(0deg);
-    }
-}
-
-.exp-icon {
-    animation: exp-icon-pop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+.tl-icon {
+    opacity: 0;
+    transform: scale(0.6) rotate(-8deg);
     transition: transform 0.3s ease;
 }
 
-.exp-card:hover .exp-icon {
+.tl-card--visible .tl-icon {
+    animation: tl-icon-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 0.15s both;
+}
+
+.tl-card:hover .tl-icon {
     transform: scale(1.15) rotate(-6deg);
 }
 
-/* ---------- Detail lines: staggered fade-in ---------- */
-@keyframes exp-line-fade-in {
-    from {
-        opacity: 0;
-        transform: translateY(6px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+@keyframes tl-icon-pop {
+    0% { opacity: 0; transform: scale(0.6) rotate(-8deg); }
+    100% { opacity: 1; transform: scale(1) rotate(0deg); }
 }
 
-.exp-line {
-    animation: exp-line-fade-in 0.4s ease-out both;
+/* ---------- Timeline dot: pop in with a pulse ring ---------- */
+.tl-dot {
+    opacity: 0;
+    transform: scale(0);
+    position: relative;
 }
-.exp-line:nth-of-type(1) { animation-delay: 0.1s; }
-.exp-line:nth-of-type(2) { animation-delay: 0.16s; }
-.exp-line:nth-of-type(3) { animation-delay: 0.22s; }
-.exp-line:nth-of-type(4) { animation-delay: 0.28s; }
 
-/* ---------- Skeleton shimmer ---------- */
+.tl-card--visible .tl-dot {
+    animation: tl-dot-pop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) 0.3s both;
+}
+
+@keyframes tl-dot-pop {
+    0% { opacity: 0; transform: scale(0); }
+    100% { opacity: 1; transform: scale(1); }
+}
+
+.tl-dot-current::after {
+    content: "";
+    position: absolute;
+    inset: -4px;
+    border-radius: 9999px;
+    border: 1.5px solid rgb(16 185 129 / 0.5);
+    opacity: 0;
+}
+
+.tl-card--visible .tl-dot-current::after {
+    animation: tl-dot-pulse 1.8s ease-out 0.7s infinite;
+}
+
+@keyframes tl-dot-pulse {
+    0% { opacity: 0.7; transform: scale(0.6); }
+    70% { opacity: 0; transform: scale(2); }
+    100% { opacity: 0; transform: scale(2); }
+}
+
+/* ---------- Connecting line: draws downward ---------- */
+.tl-line {
+    transform: scaleY(0);
+    transform-origin: top;
+}
+
+.tl-card--visible .tl-line {
+    animation: tl-line-draw 0.5s ease-out 0.35s both;
+}
+
+@keyframes tl-line-draw {
+    to { transform: scaleY(1); }
+}
+
+/* ---------- Text lines: staggered fade-in ---------- */
+.tl-line-item {
+    opacity: 0;
+    transform: translateY(6px);
+}
+
+.tl-card--visible .tl-line-item {
+    animation: tl-line-item-fade-in 0.45s ease-out both;
+}
+
+.tl-card--visible .tl-line-item:nth-of-type(1) { animation-delay: 0.35s; }
+.tl-card--visible .tl-line-item:nth-of-type(2) { animation-delay: 0.42s; }
+.tl-card--visible .tl-line-item:nth-of-type(3) { animation-delay: 0.49s; }
+.tl-card--visible .tl-line-item:nth-of-type(4) { animation-delay: 0.56s; }
+
+@keyframes tl-line-item-fade-in {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- Skeleton shimmer (unchanged, plays regardless of visibility) ---------- */
 @keyframes exp-shimmer {
-    0% {
-        background-position: -400px 0;
-    }
-    100% {
-        background-position: 400px 0;
-    }
+    0% { background-position: -400px 0; }
+    100% { background-position: 400px 0; }
 }
 
-.exp-shimmer {
+.tl-shimmer {
     background: linear-gradient(
         90deg,
         rgba(229, 231, 235, 1) 0%,
@@ -86,7 +126,7 @@
     animation: exp-shimmer 1.6s ease-in-out infinite;
 }
 
-.dark .exp-shimmer {
+.dark .tl-shimmer {
     background: linear-gradient(
         90deg,
         rgba(31, 41, 55, 1) 0%,
@@ -94,4 +134,18 @@
         rgba(31, 41, 55, 1) 100%
     );
     background-size: 800px 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tl-card,
+    .tl-icon,
+    .tl-dot,
+    .tl-dot-current::after,
+    .tl-line,
+    .tl-line-item {
+        animation: none !important;
+        transition: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+    }
 }
