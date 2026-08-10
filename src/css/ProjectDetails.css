@@ -1,0 +1,339 @@
+:root {
+    --pd-text-primary: #111827;
+    --pd-text-secondary: #6b7280;
+    --pd-text-body: #374151;
+    --pd-text-muted: #9ca3af;
+    --pd-border: #e5e7eb;
+    --pd-stat-bg: #f9fafb;
+    --pd-screenshot-bg: #f9fafb;
+    /* Single source of truth for screenshot tile height — referenced by the
+       wrap, the loading skeleton, and the error fallback so all three stay
+       in sync instead of three separate hardcoded values drifting apart. */
+    --pd-screenshot-h: 240px;
+}
+
+@media (max-width: 640px) {
+    :root {
+        --pd-screenshot-h: 200px;
+    }
+}
+
+.dark {
+    --pd-text-primary: #f9fafb;
+    --pd-text-secondary: #9ca3af;
+    --pd-text-body: #d1d5db;
+    --pd-text-muted: #6b7280;
+    --pd-border: #1f2937;
+    --pd-stat-bg: #111827;
+    --pd-screenshot-bg: #111827;
+}
+
+.pd-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 13px;
+    color: var(--pd-text-secondary);
+    text-decoration: none;
+    margin-bottom: 1.5rem;
+}
+
+.pd-back:hover {
+    color: var(--pd-text-primary);
+}
+
+.pd-hero {
+    padding: 1.75rem;
+    margin-bottom: 1.5rem;
+}
+
+.pd-hero-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.pd-title {
+    margin: 0 0 6px;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--pd-text-primary);
+}
+
+.pd-summary {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--pd-text-secondary);
+}
+
+.pd-badge {
+    flex-shrink: 0;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 5px 10px;
+    border-radius: 8px;
+    white-space: nowrap;
+    background: var(--pd-accent-bg-light);
+    color: var(--pd-accent-text-light);
+}
+
+.dark .pd-badge {
+    background: var(--pd-accent-bg-dark);
+    color: var(--pd-accent-text-dark);
+}
+
+.pd-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 14px;
+}
+
+.pd-pill {
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    border: 1px solid var(--pd-border);
+    color: var(--pd-text-secondary);
+}
+
+.pd-stat-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 1.5rem;
+}
+
+.pd-stat {
+    background: var(--pd-stat-bg);
+    border-radius: 8px;
+    padding: 1rem;
+}
+
+.pd-stat-label {
+    margin: 0 0 6px;
+    font-size: 13px;
+    color: var(--pd-text-muted);
+}
+
+.pd-stat-value {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--pd-text-primary);
+}
+
+.pd-section {
+    margin-bottom: 1.75rem;
+}
+
+.pd-section-title {
+    font-size: 16px;
+    font-weight: 600;
+    margin: 0 0 10px;
+    color: var(--pd-text-primary);
+}
+
+.pd-prose {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--pd-text-body);
+}
+
+.pd-stack-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+}
+
+.pd-stack-label {
+    margin: 0 0 6px;
+    font-size: 12px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--pd-text-muted);
+}
+
+.pd-stack-items {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 13px;
+    color: var(--pd-text-body);
+}
+
+.pd-stack-items li {
+    padding: 2px 0;
+}
+
+.pd-feature-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 20px;
+}
+
+.pd-feature {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 14px;
+    color: var(--pd-text-body);
+}
+
+.pd-feature-icon {
+    font-size: 16px;
+    margin-top: 2px;
+    flex-shrink: 0;
+    color: var(--pd-accent-text-light) !important;
+}
+
+.dark .pd-feature-icon {
+    color: var(--pd-accent-text-dark) !important;
+}
+
+.pd-challenge-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.pd-challenge {
+    border-left: 2px solid var(--pd-accent-border-light);
+    padding-left: 12px;
+}
+
+.dark .pd-challenge {
+    border-left-color: var(--pd-accent-border-dark);
+}
+
+.pd-challenge-title {
+    margin: 0 0 2px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--pd-text-primary);
+}
+
+.pd-challenge-desc {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--pd-text-secondary);
+}
+
+.pd-bullet-list {
+    margin: 0;
+    padding-left: 1.1rem;
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--pd-text-body);
+}
+
+.pd-bullet-list-2col {
+    columns: 2;
+    column-gap: 20px;
+}
+
+.pd-screenshot-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.pd-screenshot {
+    margin: 0;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--pd-border);
+}
+
+/*
+  BUG (fixed): img previously had only `width: 100%; display: block;` with
+  no height cap. That's fine for landscape screenshots, but a portrait
+  mobile-app screenshot at full column width renders extremely tall,
+  blowing out the grid. The wrap is now a fixed-height flex box
+  (--pd-screenshot-h) and the img uses object-fit: contain, so both
+  landscape and portrait screenshots scale down to fit the same tile
+  height instead of stretching it.
+*/
+.pd-screenshot-img-wrap {
+    position: relative;
+    background: var(--pd-screenshot-bg);
+    height: var(--pd-screenshot-h);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.pd-screenshot img {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    display: block;
+    object-fit: contain;
+}
+
+.pd-screenshot figcaption {
+    padding: 8px 10px;
+    font-size: 12px;
+    color: var(--pd-text-muted);
+    border-top: 1px solid var(--pd-border);
+}
+
+/* Skeleton loading */
+@keyframes pd-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.55; }
+}
+
+.pd-skel {
+    background: var(--pd-border);
+    border-radius: 6px;
+    animation: pd-pulse 1.5s ease-in-out infinite;
+}
+
+.pd-skel-title { height: 26px; width: 60%; margin-bottom: 10px; }
+.pd-skel-summary { height: 14px; width: 90%; margin-bottom: 8px; }
+.pd-skel-summary-short { height: 14px; width: 70%; }
+.pd-skel-badge { height: 26px; width: 90px; border-radius: 8px; flex-shrink: 0; }
+.pd-skel-pill { height: 24px; width: 70px; border-radius: 20px; }
+.pd-skel-stat-value { height: 16px; width: 50%; }
+.pd-skel-section-title { height: 18px; width: 140px; margin-bottom: 14px; }
+.pd-skel-line { height: 13px; width: 100%; margin-bottom: 8px; }
+.pd-skel-line:last-child { width: 75%; margin-bottom: 0; }
+.pd-skel-feature { height: 14px; width: 80%; }
+.pd-skel-screenshot { height: var(--pd-screenshot-h); border-radius: 8px; }
+
+.pd-screenshot-skel {
+    position: absolute;
+    inset: 0;
+    border-radius: 0;
+}
+
+.pd-screenshot-fallback {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: var(--pd-screenshot-h);
+    color: var(--pd-text-muted);
+    font-size: 24px;
+    background: var(--pd-screenshot-bg);
+}
+
+.pd-img-loading { opacity: 0; }
+.pd-img-loaded {
+    opacity: 1;
+    transition: opacity 0.4s ease;
+}
+
+@media (max-width: 640px) {
+    .pd-stack-grid { grid-template-columns: 1fr; }
+    .pd-feature-grid { grid-template-columns: 1fr; }
+    .pd-bullet-list-2col { columns: 1; }
+    .pd-screenshot-grid { grid-template-columns: 1fr; }
+}

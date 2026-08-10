@@ -1,0 +1,43 @@
+/* ---------- Tag entrance (fed by inline --ptag-delay) ---------- */
+@keyframes ptag-fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(6px) scale(0.96);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.ptag-card {
+    animation: ptag-fade-in 0.35s ease-out both;
+    animation-delay: var(--ptag-delay, 0s);
+    transition: border-color 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
+}
+
+.ptag-card:hover {
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 4px 14px -6px rgba(0, 0, 0, 0.15);
+}
+
+.dark .ptag-card:hover {
+    box-shadow: 0 4px 14px -6px rgba(0, 0, 0, 0.5);
+}
+
+.ptag-card:hover.ptag-purple { border-color: rgba(147, 51, 234, 0.4); }
+.ptag-card:hover.ptag-teal { border-color: rgba(13, 148, 136, 0.4); }
+.ptag-card:hover.ptag-coral { border-color: rgba(234, 88, 12, 0.4); }
+
+.ptag-icon {
+    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    display: block;
+}
+
+.ptag-card:hover .ptag-icon {
+    transform: scale(1.15);
+}
+
+.ptag-card:hover {
+    border-color: rgba(0, 0, 0, 0.15);
+}

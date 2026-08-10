@@ -1,0 +1,97 @@
+/* ---------- Entrance ---------- */
+@keyframes eduFadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.edu-card {
+    animation: eduFadeInUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.edu-card:hover {
+    box-shadow: 0 8px 24px -8px rgba(0, 0, 0, 0.12);
+    transform: translateY(-2px);
+}
+
+.dark .edu-card:hover {
+    box-shadow: 0 8px 24px -8px rgba(0, 0, 0, 0.5);
+}
+
+/* ---------- Header icon ---------- */
+@keyframes edu-icon-pop {
+    0% {
+        opacity: 0;
+        transform: scale(0.6) rotate(-8deg);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+    }
+}
+
+.edu-icon {
+    animation: edu-icon-pop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    transition: transform 0.3s ease;
+}
+
+.edu-card:hover .edu-icon {
+    transform: scale(1.15) rotate(-6deg);
+}
+
+/* ---------- Detail lines: staggered fade-in ---------- */
+@keyframes edu-line-fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.edu-line {
+    animation: edu-line-fade-in 0.4s ease-out both;
+}
+.edu-line:nth-of-type(1) { animation-delay: 0.1s; }
+.edu-line:nth-of-type(2) { animation-delay: 0.16s; }
+.edu-line:nth-of-type(3) { animation-delay: 0.22s; }
+.edu-line:nth-of-type(4) { animation-delay: 0.28s; }
+
+/* ---------- Skeleton shimmer ---------- */
+@keyframes edu-shimmer {
+    0% {
+        background-position: -400px 0;
+    }
+    100% {
+        background-position: 400px 0;
+    }
+}
+
+.edu-shimmer {
+    background: linear-gradient(
+        90deg,
+        rgba(229, 231, 235, 1) 0%,
+        rgba(243, 244, 246, 1) 50%,
+        rgba(229, 231, 235, 1) 100%
+    );
+    background-size: 800px 100%;
+    animation: edu-shimmer 1.6s ease-in-out infinite;
+}
+
+.dark .edu-shimmer {
+    background: linear-gradient(
+        90deg,
+        rgba(31, 41, 55, 1) 0%,
+        rgba(55, 65, 81, 1) 50%,
+        rgba(31, 41, 55, 1) 100%
+    );
+    background-size: 800px 100%;
+}

@@ -1,0 +1,47 @@
+/* ProjectsHome.css */
+.projects-home-card {
+    animation: projects-home-fade-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+.projects-home-card:hover {
+    box-shadow: 0 8px 24px -8px rgba(0, 0, 0, 0.1);
+    transform: translateY(-2px);
+}
+.dark .projects-home-card:hover {
+    box-shadow: 0 8px 24px -8px rgba(0, 0, 0, 0.45);
+}
+
+@keyframes projects-home-fade-in {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.projects-home-link {
+    transition: gap 0.2s ease;
+}
+.projects-home-link:hover {
+    gap: 6px;
+}
+
+.projects-home-thumb {
+    transition: transform 0.3s ease;
+}
+.projects-home-card:hover .projects-home-thumb {
+    transform: scale(1.02);
+}
+
+.projects-home-tag {
+    transition: transform 0.15s ease;
+}
+.projects-home-tag:hover {
+    transform: translateY(-1px);
+}
+
+.projects-home-cta {
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.projects-home-cta:hover {
+    transform: translateY(-1px);
+    border-color: #10b981;
+    box-shadow: 0 4px 12px -6px rgba(16, 185, 129, 0.3);
+}

@@ -1,0 +1,28 @@
+/* css/TechStack.css */
+.techstack-card {
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+.techstack-card:hover {
+    box-shadow: 0 8px 24px -8px rgba(0, 0, 0, 0.1);
+    transform: translateY(-2px);
+}
+.dark .techstack-card:hover {
+    box-shadow: 0 8px 24px -8px rgba(0, 0, 0, 0.45);
+}
+
+.techstack-item {
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.techstack-item:hover {
+    transform: translateY(-2px);
+    border-color: #a7f3d0;
+    box-shadow: 0 6px 16px -8px rgba(16, 185, 129, 0.25);
+}
+.dark .techstack-item:hover { border-color: #065f46; }
+
+.techstack-icon {
+    transition: transform 0.2s ease;
+}
+.techstack-item:hover .techstack-icon {
+    transform: scale(1.1);
+}

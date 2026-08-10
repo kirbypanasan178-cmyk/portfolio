@@ -1,0 +1,81 @@
+// Education.tsx
+"use client";
+
+import { useEffect, useState } from "react";
+import "../css/Timeline.css";
+
+const GraduationCapIcon = ({ className }: { className?: string }) => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className={className}>
+    <path d="M22 10 12 5 2 10l10 5 10-5Z" />
+    <path d="M6 12v5c0 1.5 2.5 3 6 3s6-1.5 6-3v-5" />
+  </svg>
+);
+
+type Entry = {
+  period: string;
+  title: string;
+  subtitle?: string;
+  description?: string;
+  current?: boolean;
+};
+
+const education: Entry[] = [
+  {
+    period: "2026 - present",
+    title: "BS in Computer Engineering",
+    subtitle: "University of Mindanao - Matina Campus",
+    description: "Dean's lister, 2024-2025 (1st and 2nd sem)",
+    current: true,
+  },
+];
+
+export const Education = () => {
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    const timer = setTimeout(() => setIsLoading(false), 500);
+    return () => clearTimeout(timer);
+  }, []);
+
+  return (
+    <div id="education" className="tl-card rounded-2xl border border-gray-200 bg-white p-5 dark:border-gray-800 dark:bg-gray-900 sm:p-6">
+      <p className="mb-4 flex items-center gap-2 font-bold text-gray-900 dark:text-gray-50">
+        <GraduationCapIcon className="tl-icon h-4 w-4 text-emerald-600 dark:text-emerald-400" />
+        Education
+      </p>
+
+      {isLoading ? (
+        <div className="space-y-2">
+          <div className="tl-shimmer h-3 w-24 rounded" />
+          <div className="tl-shimmer h-4 w-48 rounded" />
+          <div className="tl-shimmer h-3 w-40 rounded" />
+        </div>
+      ) : (
+        education.map((entry, i) => (
+          <div key={entry.title} className="tl-entry flex gap-3">
+            <div className="flex flex-col items-center">
+              <span className={`tl-dot mt-1.5 h-2 w-2 shrink-0 rounded-full ${entry.current ? "tl-dot-current bg-emerald-500" : "bg-gray-300 dark:bg-gray-700"}`} />
+              {i < education.length - 1 && (
+                <span className="tl-line mt-1 w-px flex-1 bg-gray-200 dark:bg-gray-800" />
+              )}
+            </div>
+            <div className={i < education.length - 1 ? "pb-4" : ""}>
+              <span className="text-xs font-medium text-emerald-600 dark:text-emerald-400">
+                {entry.period}
+              </span>
+              <p className="mt-0.5 text-sm font-bold text-gray-900 dark:text-gray-50">
+                {entry.title}
+              </p>
+              {entry.subtitle && (
+                <p className="text-sm text-gray-500 dark:text-gray-400">{entry.subtitle}</p>
+              )}
+              {entry.description && (
+                <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">{entry.description}</p>
+              )}
+            </div>
+          </div>
+        ))
+      )}
+    </div>
+  );
+};
