@@ -1,287 +1,318 @@
-import { projectImages } from "../data/projectImages"; // BUG: verify this import path — I don't know the actual location of your projectImages file relative to this one, adjust as needed
+import { projectImages } from "./projectImages";
 
-export type ProjectColor = "blue" | "green" | "coral";
+export type ProjectCategory = "Full-Stack Web" | "IoT & Mobile" | "Desktop POS";
 
 export type ProjectDetail = {
-    slug: string;
+  slug: string;
+  title: string;
+  shortTitle: string;
+  website?: string;
+  repoUrl?: string;
+  subtitle: string;
+  category: ProjectCategory;
+  qaBadge: string;
+  verificationSummary: string;
+  architectureSummary: string;
+  description: string;
+  thumbnail: string;
+  shortTags: string[];
+  tags: string[];
+  overview: string;
+  purpose: string;
+  role: {
     title: string;
-    website?: string,
-    subtitle?: string;
-    description?: string;
-    color: ProjectColor;
-    tags: string[];
-
-    overview: string;
-    purpose: string;
-    role: {
-        title: string;
-        summary: string;
-    };
-    techStack: {
-        frontend: string[];
-        backend: string[];
-        deployment: string[];
-    };
-    keyFeatures: string[];
-    technicalChallenges: {
-        title: string;
-        description: string;
-    }[];
-    architecture: string[];
-    screenshots?: {
-        label: string;
-        src: string;
-    }[];
-    whatILearned: string;
-    futureImprovements: string[];
+    summary: string;
+  };
+  techStack: {
+    frontend: string[];
+    backend: string[];
+    qaAndDeployment: string[];
+  };
+  keyFeatures: string[];
+  technicalChallenges: {
+    title: string;
+    description: string;
+  }[];
+  architecture: string[];
+  screenshots?: {
+    label: string;
+    src: string;
+  }[];
+  whatILearned: string;
+  futureImprovements: string[];
 };
 
 export const projectsData: Record<string, ProjectDetail> = {
-    "pharmacy-e-commerce-system": {
-        slug: "pharmacy-e-commerce-system",
-        title: "Pharmacy e-commerce system (Commission-Based Contract)",
-        website: "https://pharmacy-system-nine.vercel.app",
-        subtitle: "MERN · TypeScript",
-        color: "blue",
-        tags: [
-            "JWT authentication and authorization",
-            "RESTful API development",
-            "Redis caching and session management",
-            "Payment gateway integration (PayPal, PayMongo)",
-            "Unit and API testing (Jest, Postman)",
-            "Cloud media storage (Cloudinary)",
-        ],
-        overview:
-            "PharmaLink is a full-stack B2B pharmacy ordering platform built for pharmacy owners to purchase medicines from wholesalers. The system streamlines product ordering, account verification, inventory browsing, secure payments, and order management through a modern web application.",
-        purpose:
-            "The goal of this project was to create a scalable business platform that digitizes medicine ordering between suppliers and pharmacies. It also allowed me to practice building production-style authentication, payment integration, and backend architecture using modern web technologies.",
-        role: {
-            title: "Full Stack Developer",
-            summary:
-                "I designed the UI, developed the backend APIs, implemented authentication, integrated payments, designed the database, deployed the application, and tested the complete workflow.",
-        },
-        techStack: {
-            frontend: ["React", "TypeScript", "Redux Toolkit", "RTK Query", "CSS Modules"],
-            backend: ["Node.js", "Express", "REST API", "JWT Authentication", "Redis", "MongoDB"],
-            deployment: ["Vercel", "Render", "Cloudinary"],
-        },
-        keyFeatures: [
-            "Email verification",
-            "Secure JWT authentication",
-            "Refresh token authentication",
-            "Role-based authorization",
-            "Business permit verification",
-            "Product inventory management",
-            "Shopping cart",
-            "Checkout system",
-            "Order tracking",
-            "PayPal payment integration",
-            "GCash payment integration",
-            "Admin dashboard",
-            "Sales analytics",
-            "Responsive design",
-        ],
-        technicalChallenges: [
-            {
-                title: "Authentication",
-                description:
-                    "Implemented secure JWT authentication with refresh tokens stored in HttpOnly cookies to improve security.",
-            },
-            {
-                title: "Redis",
-                description:
-                    "Used Redis for caching analytics and implementing idempotency to prevent duplicate order submissions.",
-            },
-            {
-                title: "Payments",
-                description:
-                    "Integrated PayPal and GCash (PayMongo) APIs while handling payment verification and asynchronous webhooks.",
-            },
-            {
-                title: "Deployment",
-                description:
-                    "Configured environment variables, CORS, cookies, HTTPS, and production deployment across Render and Vercel.",
-            },
-        ],
-        architecture: [
-            "RESTful API architecture",
-            "Layered architecture",
-            "Service-based backend",
-            "Modular React components",
-            "Redux state management",
-        ],
-        screenshots: [
-            { label: "Login", src: projectImages.ecommerce.login },
-            { label: "Product page", src: projectImages.ecommerce.product },
-            { label: "Checkout", src: projectImages.ecommerce.checkout },
-            { label: "Order history", src: projectImages.ecommerce.orderHistory },
-            { label: "Dashboard", src: projectImages.ecommerce.dashboard },
-            { label: "Order management", src: projectImages.ecommerce.orderManagement },
-            { label: "Product management", src: projectImages.ecommerce.productManagement },
-        ],
-        whatILearned:
-            "Through this project I learned how to build a production-style full-stack application, implement secure authentication, manage complex frontend state using Redux Toolkit, integrate third-party payment APIs, optimize backend performance with Redis, and deploy a modern web application to cloud platforms.",
-        futureImprovements: [
-            "Real-time notifications",
-            "Invoice generation",
-            "SMS notifications",
-            "Multi-warehouse inventory",
-            "AI-powered demand forecasting",
-            "Mobile application",
-        ],
+  "pharmacy-e-commerce-system": {
+    slug: "pharmacy-e-commerce-system",
+    title: "PharmaLink — Pharmacy E-Commerce System",
+    shortTitle: "PharmaLink E-Commerce",
+    website: "https://pharmacy-system-nine.vercel.app",
+    repoUrl: "https://github.com/kirbypanasan178-cmyk",
+    subtitle: "MERN · TypeScript · Commission Contract",
+    category: "Full-Stack Web",
+    qaBadge: "QA Verified · Jest + Postman",
+    verificationSummary: "Jest Unit & API Suite · Postman",
+    architectureSummary: "Layered REST API + Redis Cache",
+    description:
+      "Full-stack B2B pharmacy ordering and admin platform with real inventory tracking, PayPal & PayMongo/GCash payments, Redis idempotency, and sales analytics.",
+    thumbnail: projectImages.ecommerce.thumbnail,
+    shortTags: ["MERN", "TypeScript", "Redux Toolkit", "Redis", "PayMongo", "Jest"],
+    tags: [
+      "JWT auth & HttpOnly refresh cookies",
+      "RESTful API development",
+      "Redis caching & order idempotency",
+      "Payment gateways (PayPal, PayMongo)",
+      "Unit & API testing (Jest, Postman)",
+      "Cloud media storage (Cloudinary)",
+    ],
+    overview:
+      "PharmaLink is a full-stack B2B pharmacy ordering platform built for pharmacy owners to purchase medicines from wholesalers. The system streamlines account verification, inventory browsing, secure multi-provider checkout, and admin order analytics.",
+    purpose:
+      "Digitize medicine ordering between suppliers and pharmacies while engineering production-grade authentication, idempotent payment processing, and verifiable backend test coverage.",
+    role: {
+      title: "Full-Stack Dev & QA Engineer",
+      summary:
+        "Designed the UI, engineered the Express/MongoDB backend APIs, implemented JWT refresh-token auth and PayPal/PayMongo webhooks, wrote Jest unit and API tests, and verified end-to-end checkout flows via Postman.",
     },
+    techStack: {
+      frontend: ["React", "TypeScript", "Redux Toolkit", "RTK Query", "CSS Modules"],
+      backend: ["Node.js", "Express", "MongoDB", "Redis", "JWT Auth", "REST API"],
+      qaAndDeployment: ["Jest", "Postman", "Vercel", "Render", "Cloudinary"],
+    },
+    keyFeatures: [
+      "Email & business permit verification",
+      "Secure JWT + HttpOnly refresh token auth",
+      "Role-based authorization (Admin / Pharmacy)",
+      "Real-time product inventory management",
+      "Shopping cart & idempotent checkout",
+      "Order tracking & history",
+      "PayPal payment integration",
+      "GCash / PayMongo webhook integration",
+      "Admin dashboard & sales analytics",
+      "Responsive layout across devices",
+    ],
+    technicalChallenges: [
+      {
+        title: "Authentication & Session Security",
+        description:
+          "Implemented JWT access tokens paired with HttpOnly refresh cookies and verified token rotation & expiry edge cases in Jest.",
+      },
+      {
+        title: "Redis Caching & Order Idempotency",
+        description:
+          "Used Redis to cache frequently queried analytics and enforce idempotency keys preventing duplicate order submissions on network retries.",
+      },
+      {
+        title: "Async Payment Webhooks",
+        description:
+          "Integrated PayPal and PayMongo/GCash APIs with signature validation and tested asynchronous webhook failure/retry flows in Postman.",
+      },
+      {
+        title: "Production Deployment & CORS",
+        description:
+          "Configured secure cross-origin cookies, HTTPS headers, and environment isolation across Vercel and Render.",
+      },
+    ],
+    architecture: [
+      "RESTful API with layered service architecture",
+      "Redis caching & idempotency guard layer",
+      "Modular React components with RTK Query caching",
+      "Automated Jest test suite + Postman API collections",
+    ],
+    screenshots: [
+      { label: "Dashboard", src: projectImages.ecommerce.dashboard },
+      { label: "Product Catalog", src: projectImages.ecommerce.product },
+      { label: "Checkout Flow", src: projectImages.ecommerce.checkout },
+      { label: "Order History", src: projectImages.ecommerce.orderHistory },
+      { label: "Order Management", src: projectImages.ecommerce.orderManagement },
+      { label: "Product Management", src: projectImages.ecommerce.productManagement },
+      { label: "Login", src: projectImages.ecommerce.login },
+    ],
+    whatILearned:
+      "Building PharmaLink end-to-end solidified how production authentication, Redis idempotency, third-party payment webhooks, and writing Jest/Postman tests alongside features prevent regressions before deployment.",
+    futureImprovements: [
+      "Real-time WebSocket order notifications",
+      "Automated PDF invoice generation",
+      "SMS order status alerts",
+      "Multi-warehouse stock allocation",
+      "Playwright E2E browser regression suite",
+    ],
+  },
 
-    "smart-irrigation-monitoring-system": {
-        slug: "smart-irrigation-monitoring-system",
-        title: "Smart irrigation and monitoring system",
-        subtitle: "Thesis project",
-        description: "Android real-time monitoring for potato, radish, and cabbage farming.",
-        color: "green",
-        tags: [
-            "IoT system development",
-            "Real-time data monitoring",
-            "Android mobile app development",
-            "Sensor data integration",
-            "Automated irrigation",
-            "Hardware-software integration",
-        ],
-        overview:
-            "A thesis project combining IoT hardware with an Android mobile app to monitor and automate irrigation for potato, radish, and cabbage crops. Soil moisture, temperature, and humidity sensors feed live readings to a microcontroller, which triggers irrigation automatically and pushes real-time data to the farmer's phone.",
-        purpose:
-            "Manual irrigation scheduling on small farms often leads to over- or under-watering, hurting crop yield. This project aimed to reduce that guesswork by giving farmers real-time visibility into field conditions and automating irrigation based on live sensor thresholds, without requiring constant manual monitoring.",
-        role: {
-            title: "Full Stack / IoT Developer",
-            summary:
-                "I built the Android monitoring app, developed the firmware for sensor data collection and irrigation control, set up the real-time data pipeline between hardware and mobile, and tested the system across multiple crop cycles.",
-        },
-        techStack: {
-            frontend: [".NET MAUI", "XML layouts", "Real-time charts"],
-            backend: ["Arduino/ESP32 firmware", "Firebase Realtime Database", "REST/MQTT communication"],
-            deployment: ["Firebase Hosting", "On-device deployment (field hardware)"],
-        },
-        keyFeatures: [
-            "Real-time soil moisture, temperature, and humidity monitoring",
-            "Automated irrigation triggering based on sensor thresholds",
-            "Manual override for irrigation control",
-            "Historical sensor data logging",
-            "Per-crop monitoring (potato, radish, cabbage)",
-            "Mobile push alerts for abnormal readings",
-            "Live dashboard with real-time charts",
-        ],
-        technicalChallenges: [
-            {
-                title: "Sensor accuracy",
-                description:
-                    "Calibrated soil moisture sensors across different soil types to reduce false irrigation triggers.",
-            },
-            {
-                title: "Real-time sync",
-                description:
-                    "Built a reliable pipeline from microcontroller to mobile app so sensor readings updated with minimal lag, even on unstable field internet connections.",
-            },
-            {
-                title: "Power management",
-                description:
-                    "Optimized firmware and hardware duty cycles to keep field-deployed sensor nodes running on limited power sources.",
-            },
-            {
-                title: "Automation logic",
-                description:
-                    "Designed threshold-based irrigation rules per crop type, balancing over-watering risk against drought stress.",
-            },
-        ],
-        architecture: [
-            "IoT sensor nodes reporting to a central microcontroller",
-            "Realtime database sync between hardware and mobile app",
-            "Event-driven irrigation triggers",
-            "Modular Android app architecture",
-        ],
-        screenshots: [
-            { label: "Home", src: projectImages.monitoring.home },
-            { label: "Home (alternate view)", src: projectImages.monitoring.home3 },
-            { label: "Water usage", src: projectImages.monitoring.waterUsage },
-            { label: "Water usage (detail)", src: projectImages.monitoring.waterUsage2 },
-            { label: "Cabbage history", src: projectImages.monitoring.cabbageHistory },
-        ],
-        whatILearned:
-            "This project taught me how to bridge hardware and software, from firmware and sensor calibration to building a real-time mobile app on top of it. I also learned to design for unreliable field conditions, including intermittent connectivity and power constraints.",
-        futureImprovements: [
-            "Solar-powered sensor nodes",
-            "Weather API integration for predictive irrigation",
-            "Multi-field support",
-            "Historical yield correlation analytics",
-            "SMS alerts for areas without mobile data",
-        ],
+  "smart-irrigation-monitoring-system": {
+    slug: "smart-irrigation-monitoring-system",
+    title: "Smart Irrigation & Monitoring System",
+    shortTitle: "Smart Irrigation & Monitoring",
+    repoUrl: "https://github.com/kirbypanasan178-cmyk",
+    subtitle: "IoT · .NET MAUI · Thesis Project",
+    category: "IoT & Mobile",
+    qaBadge: "Field Tested · Sensor QA",
+    verificationSummary: "Multi-Crop Field & Sensor QA",
+    architectureSummary: "IoT Sensor Nodes + Firebase Sync",
+    description:
+      "IoT-connected irrigation platform with an Android .NET MAUI app for real-time soil moisture monitoring and automated threshold-based watering.",
+    thumbnail: projectImages.monitoring.thumbnail,
+    shortTags: ["IoT", "C#", ".NET MAUI", "Firebase", "ESP32"],
+    tags: [
+      "IoT hardware-software integration",
+      "Real-time sensor data pipeline",
+      "Android mobile app (.NET MAUI)",
+      "Automated threshold irrigation",
+      "Field reliability & sensor calibration QA",
+    ],
+    overview:
+      "A thesis system combining IoT field hardware with an Android mobile app to monitor and automate irrigation for potato, radish, and cabbage crops. Soil moisture, temperature, and humidity sensors stream live readings to a microcontroller that triggers watering automatically.",
+    purpose:
+      "Eliminate manual watering guesswork on small farms by giving farmers real-time visibility into field conditions and automated threshold-based irrigation.",
+    role: {
+      title: "Full-Stack / IoT & QA Engineer",
+      summary:
+        "Built the .NET MAUI Android monitoring app, wrote sensor firmware and irrigation control logic, connected Firebase Realtime Database sync, and validated sensor accuracy across multiple crop cycles.",
     },
+    techStack: {
+      frontend: [".NET MAUI", "XAML Layouts", "Real-Time Charts"],
+      backend: ["C#", "Arduino / ESP32 Firmware", "Firebase Realtime DB", "REST / MQTT"],
+      qaAndDeployment: ["Sensor Calibration QA", "Field Connectivity Testing", "On-Device Deployment"],
+    },
+    keyFeatures: [
+      "Real-time soil moisture, temperature & humidity monitoring",
+      "Automated irrigation based on per-crop sensor thresholds",
+      "Manual override controls from mobile app",
+      "Historical sensor data logging",
+      "Per-crop profiles (potato, radish, cabbage)",
+      "Push alerts for abnormal field readings",
+      "Live dashboard with historical usage charts",
+    ],
+    technicalChallenges: [
+      {
+        title: "Sensor Accuracy & Calibration",
+        description:
+          "Calibrated moisture sensors across varying soil types and ran repeated dry/wet boundary tests to prevent false irrigation triggers.",
+      },
+      {
+        title: "Unstable Field Connectivity",
+        description:
+          "Engineered resilient sync between microcontroller and Firebase so readings recover cleanly after intermittent mobile network drops.",
+      },
+      {
+        title: "Power & Duty Cycle Optimization",
+        description:
+          "Tuned microcontroller polling intervals and sleep cycles to extend runtime on constrained field power sources.",
+      },
+      {
+        title: "Per-Crop Automation Logic",
+        description:
+          "Verified hysteresis thresholds per crop type to prevent rapid pump cycling and balance over-watering vs. drought stress.",
+      },
+    ],
+    architecture: [
+      "IoT sensor nodes reporting to central ESP32/Arduino controller",
+      "Firebase Realtime Database sync between hardware and Android app",
+      "Event-driven threshold irrigation triggers with manual override",
+      "Modular .NET MAUI mobile client",
+    ],
+    screenshots: [
+      { label: "Home Dashboard", src: projectImages.monitoring.home },
+      { label: "Crop Overview", src: projectImages.monitoring.home3 },
+      { label: "Water Usage", src: projectImages.monitoring.waterUsage },
+      { label: "Water Usage Detail", src: projectImages.monitoring.waterUsage2 },
+      { label: "Cabbage History", src: projectImages.monitoring.cabbageHistory },
+    ],
+    whatILearned:
+      "Bridging embedded hardware with a mobile app taught me how to test for real-world physical edge cases—noisy sensor readings, intermittent field connectivity, and power constraints.",
+    futureImprovements: [
+      "Solar-powered field sensor nodes",
+      "Weather API integration for predictive watering",
+      "Multi-field farm support",
+      "SMS fallback alerts for offline areas",
+    ],
+  },
 
-    "coffee-shop-pos-inventory-system": {
-        slug: "coffee-shop-pos-inventory-system",
-        title: "Coffee shop POS and inventory management system",
-        color: "coral",
-        tags: [
-            "Point-of-sale system development",
-            "Inventory management system development",
-            "MySQL database design and management",
-            "Receipt generation and printing",
-        ],
-        overview:
-            "A desktop point-of-sale and inventory management system built for a small coffee shop. It handles order taking, receipt generation, stock tracking, and sales reporting in a single application, replacing manual logbooks with a structured database-driven workflow.",
-        purpose:
-            "The goal was to give a small coffee shop a reliable, easy-to-use system for processing orders and tracking inventory in real time, reducing stock discrepancies and manual errors from paper-based tracking.",
-        role: {
-            title: "Full Stack Developer",
-            summary:
-                "I designed the database schema, built the POS interface for order entry and checkout, implemented inventory tracking with automatic stock deduction, and built sales reporting.",
-        },
-        techStack: {
-            frontend: ["Windows Forms"],
-            backend: ["C# (.NET)"],
-            deployment: ["Local desktop deployment", "MySQL"],
-        },
-        keyFeatures: [
-            "Order entry and checkout",
-            "Receipt generation and printing",
-            "Real-time inventory tracking",
-            "Automatic stock deduction on sale",
-            "Low-stock alerts",
-            "Sales reporting (daily/weekly/monthly)",
-            "Product and category management",
-            "User/staff login accounts",
-        ],
-        technicalChallenges: [
-            {
-                title: "Inventory sync",
-                description:
-                    "Ensured stock quantities updated atomically with each sale to prevent overselling or mismatched inventory counts.",
-            },
-            {
-                title: "Database design",
-                description:
-                    "Designed a normalized MySQL schema linking products, categories, transactions, and stock movements for accurate reporting.",
-            },
-            {
-                title: "Reporting",
-                description:
-                    "Built aggregation queries for daily, weekly, and monthly sales summaries directly from transaction records.",
-            },
-        ],
-        architecture: [
-            "Layered desktop application (UI, business logic, data access)",
-            "MySQL relational database",
-            "JDBC for database connectivity",
-        ],
-        screenshots: [
-            { label: "Menu", src: projectImages.coffeeShop.menu },
-            { label: "Inventory", src: projectImages.coffeeShop.inventory },
-            { label: "Sales history", src: projectImages.coffeeShop.history },
-        ],
-        whatILearned:
-            "This project strengthened my understanding of relational database design and transactional integrity, particularly keeping inventory counts consistent with sales in a single-machine desktop environment.",
-        futureImprovements: [
-            "Cloud sync for multi-branch support",
-            "Barcode scanner integration",
-            "Customer loyalty program",
-            "Migration to a web-based POS",
-        ],
+  "coffee-shop-pos-inventory-system": {
+    slug: "coffee-shop-pos-inventory-system",
+    title: "Coffee Shop POS & Inventory System",
+    shortTitle: "Coffee Shop POS",
+    repoUrl: "https://github.com/kirbypanasan178-cmyk",
+    subtitle: "C# · WinForms · Client Project",
+    category: "Desktop POS",
+    qaBadge: "Atomic Stock Verified",
+    verificationSummary: "SQL Transaction & Edge-Case QA",
+    architectureSummary: "Layered Desktop App + MySQL",
+    description:
+      "Desktop point-of-sale and inventory management system handling order entry, receipt printing, atomic stock deduction, and daily/monthly sales reporting.",
+    thumbnail: projectImages.coffeeShop.thumbnail,
+    shortTags: ["C#", "WinForms", "MySQL", "SQL Transactions"],
+    tags: [
+      "Point-of-sale order processing",
+      "Real-time inventory tracking",
+      "Normalized MySQL schema design",
+      "Atomic stock deduction & receipt printing",
+    ],
+    overview:
+      "A desktop POS and inventory system built for a local coffee shop, replacing manual logbooks with structured order entry, automated stock deduction, receipt generation, and sales analytics.",
+    purpose:
+      "Give staff a fast, dependable checkout workflow while keeping inventory counts synchronized with every sale to eliminate paper-log discrepancies.",
+    role: {
+      title: "Full-Stack Desktop & QA Developer",
+      summary:
+        "Designed the normalized MySQL database schema, built the WinForms POS interface, implemented transactional stock deduction, and tested checkout/refund edge cases.",
     },
+    techStack: {
+      frontend: ["Windows Forms (WinForms)", "Custom POS Controls"],
+      backend: ["C# (.NET)", "MySQL", "Parameterized SQL Queries"],
+      qaAndDeployment: ["Transaction Integrity Testing", "Local Desktop Deployment"],
+    },
+    keyFeatures: [
+      "Fast order entry & checkout workflow",
+      "Receipt generation & printing",
+      "Real-time inventory tracking",
+      "Automatic atomic stock deduction on sale",
+      "Low-stock alert indicators",
+      "Daily, weekly, and monthly sales reports",
+      "Product & category management",
+      "Staff login accounts",
+    ],
+    technicalChallenges: [
+      {
+        title: "Atomic Inventory Synchronization",
+        description:
+          "Wrapped checkout and stock updates in SQL transactions so partial failures roll back cleanly and never cause mismatched stock counts.",
+      },
+      {
+        title: "Relational Database Design",
+        description:
+          "Normalized MySQL tables linking products, categories, transactions, and stock movements for accurate historical auditing.",
+      },
+      {
+        title: "Sales Aggregation Accuracy",
+        description:
+          "Verified daily, weekly, and monthly revenue aggregation queries against edge-case orders, discounts, and zero-sale days.",
+      },
+    ],
+    architecture: [
+      "Layered desktop architecture (UI, business logic, data access)",
+      "Normalized MySQL relational database",
+      "Transactional stock & order processing",
+    ],
+    screenshots: [
+      { label: "POS Menu", src: projectImages.coffeeShop.menu },
+      { label: "Inventory Management", src: projectImages.coffeeShop.inventory },
+      { label: "Sales History", src: projectImages.coffeeShop.history },
+    ],
+    whatILearned:
+      "Strengthened my grasp of relational schema design, transactional integrity, and verifying financial/inventory calculations against real operational edge cases.",
+    futureImprovements: [
+      "Cloud sync for multi-branch stores",
+      "Barcode scanner integration",
+      "Customer loyalty program",
+      "Web-based POS migration",
+    ],
+  },
 };
+
+export const projectList: ProjectDetail[] = [
+  projectsData["pharmacy-e-commerce-system"],
+  projectsData["smart-irrigation-monitoring-system"],
+  projectsData["coffee-shop-pos-inventory-system"],
+];

@@ -16,8 +16,14 @@ const ProjectDetails = lazy(() =>
 function App() {
   return (
     <BrowserRouter>
-    <ScrollToTop />
-      <Suspense fallback={<div>Loading...</div>}>
+      <ScrollToTop />
+      <Suspense
+        fallback={
+          <div className="flex min-h-screen items-center justify-center bg-[#09090B] font-mono text-xs text-emerald-400">
+            Loading portfolio...
+          </div>
+        }
+      >
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/project-details/:slug" element={<ProjectDetails />} />

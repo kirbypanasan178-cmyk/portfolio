@@ -1,40 +1,18 @@
-"use client";
-
 import { useEffect, useCallback, useState } from "react";
 import { createPortal } from "react-dom";
-import { X } from "lucide-react";
-import {
-  MailIcon,
-  GithubIcon,
-  LinkedinIcon,
-  FacebookIcon,
-  InstagramIcon,
-} from "../icons/HeroIcon";
+import { ArrowUpRight, Check, Copy, Download, X } from "lucide-react";
+import { FileIcon, GithubIcon, LinkedinIcon, MailIcon } from "../icons/HeroIcon";
 
-// -----------------------------------------------------------------------------
-// EDIT THESE with your real info
-// -----------------------------------------------------------------------------
 const CONTACT_LINKS = {
   email: "kirbypanasan178@gmail.com",
   emailSubject: "Let's Connect",
-  emailBody: "Hi, I'd like to get in touch about...",
+  emailBody: "Hi Kirby, I'd like to get in touch about...",
   linkedin: "https://www.linkedin.com/in/kirby-john-panasan-a67172339/",
   github: "https://github.com/kirbypanasan178-cmyk",
-  facebook: "https://web.facebook.com/kirbyjohn.panasan.3",
-  instagram: "https://instagram.com/your-actual-username", // <-- fill in your real Instagram handle
+  resume: "/resume.pdf",
 };
 
-interface ConnectOption {
-  name: string;
-  href: string;
-  icon: React.ElementType;
-  hoverColor: string;
-}
-
 function buildEmailLink() {
-  // Opens Gmail's web compose directly in a new tab instead of triggering
-  // the OS "choose an app" dialog that mailto: causes when no default
-  // mail client is set.
   const params = new URLSearchParams({
     view: "cm",
     fs: "1",
@@ -45,40 +23,6 @@ function buildEmailLink() {
   return `https://mail.google.com/mail/?${params.toString()}`;
 }
 
-const OPTIONS: ConnectOption[] = [
-  {
-    name: "Email",
-    href: buildEmailLink(),
-    icon: MailIcon,
-    hoverColor: "hover:bg-emerald-500 hover:text-white",
-  },
-  {
-    name: "LinkedIn",
-    href: CONTACT_LINKS.linkedin,
-    icon: LinkedinIcon,
-    hoverColor: "hover:bg-[#0A66C2] hover:text-white",
-  },
-  {
-    name: "GitHub",
-    href: CONTACT_LINKS.github,
-    icon: GithubIcon,
-    hoverColor: "hover:bg-neutral-900 hover:text-white dark:hover:bg-white dark:hover:text-neutral-900",
-  },
-  {
-    name: "Facebook",
-    href: CONTACT_LINKS.facebook,
-    icon: FacebookIcon,
-    hoverColor: "hover:bg-[#1877F2] hover:text-white",
-  },
-  {
-    name: "Instagram",
-    href: CONTACT_LINKS.instagram,
-    icon: InstagramIcon,
-    hoverColor:
-      "hover:bg-gradient-to-tr hover:from-[#f9ce34] hover:via-[#ee2a7b] hover:to-[#6228d7] hover:text-white",
-  },
-];
-
 interface ConnectModalProps {
   isOpen: boolean;
   onClose: () => void;
@@ -86,11 +30,12 @@ interface ConnectModalProps {
 
 export default function ConnectModal({ isOpen, onClose }: ConnectModalProps) {
   const [mounted, setMounted] = useState(false);
+  const [copied, setCopied] = useState(false);
+
   useEffect(() => setMounted(true), []);
 
   const closeModal = useCallback(() => onClose(), [onClose]);
 
-  // Close on Escape key + lock body scroll while open
   useEffect(() => {
     if (!isOpen) return;
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -107,13 +52,18 @@ export default function ConnectModal({ isOpen, onClose }: ConnectModalProps) {
     };
   }, [isOpen, closeModal]);
 
-  if (!isOpen || !mounted) return null;
-
-  const handleOptionClick = (href: string) => {
-    // All links (including email, now a Gmail compose URL) open in a new tab.
-    window.open(href, "_blank", "noopener,noreferrer");
-    closeModal();
+  const handleCopyEmail = async (e: React.MouseEvent) => {
+    e.stopPropagation();
+    try {
+      await navigator.clipboard.writeText(CONTACT_LINKS.email);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      window.open(buildEmailLink(), "_blank", "noopener,noreferrer");
+    }
   };
+
+  if (!isOpen || !mounted) return null;
 
   return createPortal(
     <div
@@ -122,68 +72,168 @@ export default function ConnectModal({ isOpen, onClose }: ConnectModalProps) {
       aria-modal="true"
       aria-labelledby="connect-modal-title"
     >
-      {/* Backdrop */}
+      {/* Dimmed Backdrop */}
       <div
-        className="absolute inset-0 bg-black/50 backdrop-blur-sm animate-[fadeIn_0.2s_ease-out]"
+        className="absolute inset-0 bg-black/75 backdrop-blur-sm animate-[modal-fade-in_0.18s_ease-out]"
         onClick={closeModal}
       />
 
-      {/* Panel */}
-      <div className="relative z-10 w-full max-w-sm rounded-2xl bg-white p-6 shadow-2xl animate-[scaleIn_0.2s_ease-out] dark:bg-neutral-900 dark:border dark:border-neutral-800">
-        {/* Close button */}
-        <button
-          onClick={closeModal}
-          aria-label="Close"
-          className="absolute right-4 top-4 rounded-full p-1.5 text-neutral-400 transition-colors hover:bg-neutral-100 hover:text-neutral-700 dark:hover:bg-neutral-800 dark:hover:text-neutral-200"
-        >
-          <X size={18} />
-        </button>
+      {/* Obsidian Modal Panel */}
+      <div className="relative z-10 w-full max-w-md overflow-hidden rounded-2xl border border-zinc-800 bg-[#111113] shadow-[0_24px_80px_rgba(0,0,0,0.75)] animate-[modal-scale-in_0.2s_ease-out]">
+        {/* Subtle emerald top edge highlight */}
+        <div className="h-px w-full bg-gradient-to-r from-transparent via-emerald-500/60 to-transparent" />
 
-        <h2
-          id="connect-modal-title"
-          className="mb-1 text-xl font-semibold text-neutral-900 dark:text-white"
-        >
-          Let&apos;s Connect
-        </h2>
-        <p className="mb-6 text-sm text-neutral-500 dark:text-neutral-400">
-          Reach out through any of these platforms.
-        </p>
+        <div className="p-6">
+          <button
+            type="button"
+            onClick={closeModal}
+            aria-label="Close modal"
+            className="absolute right-4 top-4 rounded-lg p-1.5 text-zinc-500 transition-colors hover:bg-zinc-800 hover:text-zinc-200"
+          >
+            <X className="h-4 w-4" />
+          </button>
 
-        <div className="grid grid-cols-1 gap-3">
-          {OPTIONS.map(({ name, href, icon: Icon, hoverColor }) => (
-            <button
-              key={name}
-              onClick={() => handleOptionClick(href)}
-              className={`flex items-center gap-3 rounded-xl border border-neutral-200 px-4 py-3 text-left text-sm font-medium text-neutral-700 transition-colors dark:border-neutral-700 dark:text-neutral-200 ${hoverColor}`}
+          <span className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 font-mono text-[10px] font-semibold tracking-wider text-emerald-400">
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+            AVAILABLE FOR FULL-STACK &amp; QA ROLES
+          </span>
+
+          <h2
+            id="connect-modal-title"
+            className="mt-3 text-xl font-bold tracking-tight text-zinc-50"
+          >
+            Let&apos;s Connect
+          </h2>
+          <p className="mt-1 text-sm text-zinc-400">
+            Reach out for Full-Stack Developer or QA Engineering opportunities.
+          </p>
+
+          <div className="mt-5 space-y-2.5">
+            {/* Email Row with Copy Shortcut */}
+            <div className="group flex items-center justify-between gap-2 rounded-xl border border-emerald-500/30 bg-emerald-500/[0.06] px-3.5 py-3 transition-colors hover:border-emerald-500/50 hover:bg-emerald-500/10">
+              <a
+                href={buildEmailLink()}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={closeModal}
+                className="flex min-w-0 flex-1 items-center gap-3"
+              >
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-emerald-500/15 text-emerald-400">
+                  <MailIcon className="h-4 w-4" />
+                </span>
+                <div className="min-w-0">
+                  <p className="text-sm font-semibold text-zinc-100">Email</p>
+                  <p className="truncate font-mono text-[11px] text-zinc-400">
+                    {CONTACT_LINKS.email}
+                  </p>
+                </div>
+              </a>
+
+              <div className="flex shrink-0 items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={handleCopyEmail}
+                  className="inline-flex items-center gap-1 rounded-lg border border-zinc-700 bg-[#18181B] px-2.5 py-1.5 font-mono text-[11px] text-zinc-300 transition-colors hover:border-emerald-500/50 hover:text-emerald-300"
+                >
+                  {copied ? (
+                    <>
+                      <Check className="h-3 w-3 text-emerald-400" />
+                      <span>Copied</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="h-3 w-3" />
+                      <span>Copy</span>
+                    </>
+                  )}
+                </button>
+              </div>
+            </div>
+
+            {/* LinkedIn */}
+            <ModalLinkRow
+              href={CONTACT_LINKS.linkedin}
+              title="LinkedIn"
+              subtitle="linkedin.com/in/kirby-john-panasan"
+              icon={<LinkedinIcon className="h-4 w-4" />}
+              onNavigate={closeModal}
+            />
+
+            {/* GitHub */}
+            <ModalLinkRow
+              href={CONTACT_LINKS.github}
+              title="GitHub"
+              subtitle="github.com/kirbypanasan178-cmyk"
+              icon={<GithubIcon className="h-4 w-4" />}
+              onNavigate={closeModal}
+            />
+
+            {/* Resume */}
+            <a
+              href={CONTACT_LINKS.resume}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={closeModal}
+              className="group flex items-center justify-between gap-3 rounded-xl border border-zinc-800 bg-[#18181B] px-3.5 py-3 transition-colors hover:border-zinc-700 hover:bg-zinc-800/70"
             >
-              <Icon className="h-4.5 w-4.5" />
-              {name}
-            </button>
-          ))}
+              <div className="flex min-w-0 items-center gap-3">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-zinc-700/80 bg-[#111113] text-zinc-300 group-hover:text-emerald-400">
+                  <FileIcon className="h-4 w-4" />
+                </span>
+                <div className="min-w-0">
+                  <p className="text-sm font-semibold text-zinc-100">Download Resume</p>
+                  <p className="truncate font-mono text-[11px] text-zinc-500">
+                    Resume.pdf · Full-Stack &amp; QA
+                  </p>
+                </div>
+              </div>
+              <span className="inline-flex shrink-0 items-center gap-1 rounded-md border border-emerald-500/30 bg-emerald-500/10 px-2 py-1 font-mono text-[10px] font-semibold text-emerald-400">
+                <Download className="h-3 w-3" />
+                PDF
+              </span>
+            </a>
+          </div>
+
+          <div className="mt-5 flex items-center justify-between border-t border-zinc-800/80 pt-3.5 font-mono text-[11px] text-zinc-500">
+            <span>ESC to close</span>
+            <span>Response time &lt; 24h</span>
+          </div>
         </div>
       </div>
-
-      <style>{`
-        @keyframes fadeIn {
-          from {
-            opacity: 0;
-          }
-          to {
-            opacity: 1;
-          }
-        }
-        @keyframes scaleIn {
-          from {
-            opacity: 0;
-            transform: scale(0.95) translateY(4px);
-          }
-          to {
-            opacity: 1;
-            transform: scale(1) translateY(0);
-          }
-        }
-      `}</style>
     </div>,
     document.body
   );
 }
+
+const ModalLinkRow = ({
+  href,
+  title,
+  subtitle,
+  icon,
+  onNavigate,
+}: {
+  href: string;
+  title: string;
+  subtitle: string;
+  icon: React.ReactNode;
+  onNavigate: () => void;
+}) => (
+  <a
+    href={href}
+    target="_blank"
+    rel="noopener noreferrer"
+    onClick={onNavigate}
+    className="group flex items-center justify-between gap-3 rounded-xl border border-zinc-800 bg-[#18181B] px-3.5 py-3 transition-colors hover:border-zinc-700 hover:bg-zinc-800/70"
+  >
+    <div className="flex min-w-0 items-center gap-3">
+      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-zinc-700/80 bg-[#111113] text-zinc-300 group-hover:text-emerald-400">
+        {icon}
+      </span>
+      <div className="min-w-0">
+        <p className="text-sm font-semibold text-zinc-100">{title}</p>
+        <p className="truncate font-mono text-[11px] text-zinc-500">{subtitle}</p>
+      </div>
+    </div>
+    <ArrowUpRight className="h-4 w-4 shrink-0 text-zinc-500 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-emerald-400" />
+  </a>
+);

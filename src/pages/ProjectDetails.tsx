@@ -1,358 +1,409 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { useParams, Link, Navigate } from "react-router-dom";
-import { projectsData } from "../data/projectsData";
+import {
+  ArrowLeft,
+  Check,
+  CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
+  ExternalLink,
+  Maximize2,
+  X,
+} from "lucide-react";
+import { GithubIcon } from "../components/icons/HeroIcon";
 import { Reveal } from "../components/shared/Reveal";
-import "../css/ProjectDetails.css"
-
-type AccentVariant = { bg: string; text: string; border: string };
-type AccentPair = { light: AccentVariant; dark: AccentVariant };
-type AccentColor = "blue" | "green" | "coral";
-
-const colorAccent: Record<AccentColor, AccentPair> = {
-    blue: {
-        light: { bg: "#E6F1FB", text: "#0C447C", border: "#378ADD" },
-        dark: { bg: "#14273A", text: "#7EB6F0", border: "#4A9AE8" },
-    },
-    green: {
-        light: { bg: "#EAF3DE", text: "#27500A", border: "#639922" },
-        dark: { bg: "#1A2415", text: "#A3D67A", border: "#7CB342" },
-    },
-    coral: {
-        light: { bg: "#FAECE7", text: "#712B13", border: "#D85A30" },
-        dark: { bg: "#2A1A15", text: "#F0A080", border: "#E67A50" },
-    },
-};
-
-/**
- * Exposes an accent color pair as CSS custom properties so
- * ProjectDetails.css can switch between light/dark via the .dark class
- * (the same toggle Hero.tsx sets on <html>). Pulled out of the component
- * body so ProjectDetails itself isn't doing object-literal construction
- * inline — same behavior, easier to scan.
- */
-const getAccentVars = (color: AccentColor): React.CSSProperties => {
-    const accent = colorAccent[color];
-    return {
-        "--pd-accent-bg-light": accent.light.bg,
-        "--pd-accent-text-light": accent.light.text,
-        "--pd-accent-border-light": accent.light.border,
-        "--pd-accent-bg-dark": accent.dark.bg,
-        "--pd-accent-text-dark": accent.dark.text,
-        "--pd-accent-border-dark": accent.dark.border,
-    } as React.CSSProperties;
-};
+import { projectsData } from "../data/projectsData";
 
 export const ProjectDetails = () => {
-    const { slug } = useParams<{ slug: string }>();
-    const project = slug ? projectsData[slug] : undefined;
+  const { slug } = useParams<{ slug: string }>();
+  const project = slug ? projectsData[slug] : undefined;
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
-    // isLoading/scroll-reset must run every render (rules of hooks), so this
-    // sits above the `if (!project)` early return below.
-    const [isLoading, setIsLoading] = useState(true);
+  useEffect(() => {
+    window.scrollTo(0, 0);
+    setLightboxIndex(null);
+  }, [slug]);
 
-    useEffect(() => {
-        setIsLoading(true);
-        window.scrollTo(0, 0);
-        // Simulated load — projectsData is a static import so there's no real
-        // async fetch to key off. Replace this timeout with your actual
-        // loading flag if project data ever comes from an API.
-        const timer = setTimeout(() => setIsLoading(false), 400);
-        return () => clearTimeout(timer);
-    }, [slug]);
+  const screenshots = project?.screenshots ?? [];
 
-    if (!project) return <Navigate to="/" replace />;
+  useEffect(() => {
+    if (lightboxIndex === null) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setLightboxIndex(null);
+      if (e.key === "ArrowRight") {
+        setLightboxIndex((prev) =>
+          prev === null ? null : (prev + 1) % screenshots.length
+        );
+      }
+      if (e.key === "ArrowLeft") {
+        setLightboxIndex((prev) =>
+          prev === null ? null : (prev - 1 + screenshots.length) % screenshots.length
+        );
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    const originalOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      document.body.style.overflow = originalOverflow;
+    };
+  }, [lightboxIndex, screenshots.length]);
 
-    if (isLoading) {
-        return <ProjectDetailsSkeleton />;
-    }
+  if (!project) return <Navigate to="/" replace />;
 
-    const {
-        title, subtitle, description, tags, color,
-        overview, purpose, role, techStack,
-        keyFeatures, technicalChallenges, architecture,
-        screenshots, whatILearned, futureImprovements,
-    } = project;
+  return (
+    <div className="editorial-bg min-h-screen text-zinc-100">
+      {/* Sticky Top Case-Study Bar */}
+      <header className="sticky top-0 z-40 border-b border-zinc-800/80 bg-[#09090B]/90 backdrop-blur-md">
+        <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6 lg:px-8">
+          <Link
+            to="/"
+            className="inline-flex items-center gap-2 font-mono text-xs text-zinc-400 transition-colors hover:text-emerald-400"
+          >
+            <ArrowLeft className="h-4 w-4" />
+            <span>Back to Projects</span>
+          </Link>
 
-    const allTechItems = [...techStack.frontend, ...techStack.backend, ...techStack.deployment];
-    const accentVars = getAccentVars(color);
-
-    return (
-        <div className="min-h-screen bg-gray-50 dark:bg-gray-950">
-        <div className="pd-page mx-auto max-w-250 px-5 pt-6 pb-10 sm:px-8 sm:pt-8 sm:pb-14 lg:px-12 lg:pt-10 lg:pb-16 xl:px-0" style={accentVars}>
-            <Link to="/" className="pd-back">
-                <i className="ti ti-arrow-left" aria-hidden="true"></i>
-                Back to projects
-            </Link>
-
-            <div className="pd-hero rounded-xl border border-gray-200 bg-white dark:border-gray-800 dark:bg-gray-900">
-                <div className="pd-hero-top">
-                    <div>
-                        <h1 className="pd-title">{title}</h1>
-                        {(overview || description) && (
-                            <p className="pd-summary">{overview || description}</p>
-                        )}
-                    </div>
-                    {subtitle && (
-                        <span className="pd-badge">
-                            {subtitle}
-                        </span>
-                    )}
-                </div>
-
-                {tags.length > 0 && (
-                    <div className="pd-pills">
-                        {tags.map((tag) => (
-                            <span key={tag} className="pd-pill">{tag}</span>
-                        ))}
-                    </div>
-                )}
-            </div>
-
-            {(role.title || architecture.length > 0) && (
-                <Reveal className="pd-stat-grid">
-                    {role.title && (
-                        <div className="pd-stat">
-                            <p className="pd-stat-label">My role</p>
-                            <p className="pd-stat-value">{role.title}</p>
-                        </div>
-                    )}
-                    {architecture.length > 0 && (
-                        <div className="pd-stat">
-                            <p className="pd-stat-label">Architecture</p>
-                            {/* BUG (pre-existing, unchanged): architecture[1] assumes the
-                                array has at least 2 items. If it has 0 or 1 items this
-                                silently renders "undefined". Consider architecture[0] or
-                                a dedicated summary field instead. */}
-                            <p className="pd-stat-value">{architecture[1]}</p>
-                        </div>
-                    )}
-                </Reveal>
+          <div className="flex items-center gap-2.5">
+            {project.repoUrl && (
+              <a
+                href={project.repoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-800 bg-[#111113] px-3 py-1.5 text-xs font-medium text-zinc-300 transition-colors hover:border-zinc-700 hover:text-white"
+              >
+                <GithubIcon className="h-3.5 w-3.5" />
+                <span className="hidden sm:inline">View Code</span>
+              </a>
             )}
-
-            {purpose && (
-                <Section title="Purpose">
-                    <p className="pd-prose">{purpose}</p>
-                </Section>
+            {project.website && (
+              <a
+                href={project.website}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-500 px-3.5 py-1.5 text-xs font-semibold text-zinc-950 transition-colors hover:bg-emerald-400"
+              >
+                <span>Live Demo</span>
+                <ExternalLink className="h-3.5 w-3.5" />
+              </a>
             )}
-
-            {role.summary && (
-                <Section title="My role">
-                    <p className="pd-prose">{role.summary}</p>
-                </Section>
-            )}
-
-            {allTechItems.length > 0 && (
-                <Section title="Tech stack">
-                    <div className="pd-stack-grid">
-                        <StackColumn label="Frontend" items={techStack.frontend} />
-                        <StackColumn label="Backend" items={techStack.backend} />
-                        <StackColumn label="Deployment" items={techStack.deployment} />
-                    </div>
-                </Section>
-            )}
-
-            {keyFeatures.length > 0 && (
-                <Section title="Key features">
-                    <div className="pd-feature-grid">
-                        {keyFeatures.map((f) => (
-                            <div key={f} className="pd-feature">
-                                <i
-                                    className="ti ti-check pd-feature-icon"
-                                    aria-hidden="true"
-                                ></i>
-                                <span>{f}</span>
-                            </div>
-                        ))}
-                    </div>
-                </Section>
-            )}
-
-            {technicalChallenges.length > 0 && (
-                <Section title="Technical challenges">
-                    <div className="pd-challenge-list">
-                        {technicalChallenges.map((c) => (
-                            <div key={c.title} className="pd-challenge">
-                                <p className="pd-challenge-title">{c.title}</p>
-                                <p className="pd-challenge-desc">{c.description}</p>
-                            </div>
-                        ))}
-                    </div>
-                </Section>
-            )}
-
-            {architecture.length > 0 && (
-                <Section title="Architecture">
-                    <ul className="pd-bullet-list">
-                        {architecture.map((a) => (
-                            <li key={a}>{a}</li>
-                        ))}
-                    </ul>
-                </Section>
-            )}
-
-            {screenshots && screenshots.length > 0 && (
-                <Section title="Screenshots">
-                    <div className="pd-screenshot-grid">
-                        {screenshots.map((s) => (
-                            <ScreenshotImage key={s.label} src={s.src} label={s.label} />
-                        ))}
-                    </div>
-                </Section>
-            )}
-
-            {whatILearned && (
-                <Section title="What I learned">
-                    <p className="pd-prose">{whatILearned}</p>
-                </Section>
-            )}
-
-            {futureImprovements.length > 0 && (
-                <Section title="Future improvements">
-                    <ul className="pd-bullet-list pd-bullet-list-2col">
-                        {futureImprovements.map((f) => (
-                            <li key={f}>{f}</li>
-                        ))}
-                    </ul>
-                </Section>
-            )}
+          </div>
         </div>
-        </div>
-    );
-};
+      </header>
 
-const Section = ({ title, children }: { title: string; children: React.ReactNode }) => (
-    <Reveal className="pd-section">
-        <h2 className="pd-section-title">{title}</h2>
-        {children}
-    </Reveal>
-);
-
-const StackColumn = ({ label, items }: { label: string; items: string[] }) => {
-    if (items.length === 0) return null;
-    return (
-        <div>
-            <p className="pd-stack-label">{label}</p>
-            <ul className="pd-stack-items">
-                {items.map((i) => (
-                    <li key={i}>{i}</li>
-                ))}
-            </ul>
-        </div>
-    );
-};
-
-/** Single screenshot with its own loading skeleton, cached-image handling,
- *  and a fallback if the image URL fails to load.
- *  Sizing (capping tall portrait mobile-app screenshots to a fixed height
- *  with object-fit: contain) lives entirely in ProjectDetails.css on
- *  .pd-screenshot-img-wrap / .pd-screenshot img — no JS sizing logic needed
- *  here, so this component only tracks load/error state. */
-const ScreenshotImage = ({ src, label }: { src: string; label: string }) => {
-    const [loaded, setLoaded] = useState(false);
-    const [errored, setErrored] = useState(false);
-    const imgRef = useRef<HTMLImageElement>(null);
-
-    useEffect(() => {
-        // Edge case: if the image was already cached by the browser, it can
-        // finish loading before React attaches the onLoad handler, leaving
-        // the skeleton stuck on screen. `.complete` catches that case.
-        if (imgRef.current?.complete && imgRef.current.naturalWidth > 0) {
-            setLoaded(true);
-        }
-    }, [src]);
-
-    return (
-        <figure className="pd-screenshot">
-            <div className="pd-screenshot-img-wrap">
-                {!loaded && !errored && (
-                    <div className="pd-skel pd-screenshot-skel" aria-hidden="true" />
-                )}
-                {errored ? (
-                    <div className="pd-screenshot-fallback">
-                        <i className="ti ti-photo-off" aria-hidden="true"></i>
-                    </div>
-                ) : (
-                    <img
-                        ref={imgRef}
-                        src={src}
-                        alt={label}
-                        loading="lazy"
-                        onLoad={() => setLoaded(true)}
-                        onError={() => setErrored(true)}
-                        className={loaded ? "pd-img-loaded" : "pd-img-loading"}
-                    />
-                )}
-            </div>
-            <figcaption>{label}</figcaption>
-        </figure>
-    );
-};
-
-/** Layout-matching placeholder shown while the project "loads". */
-const ProjectDetailsSkeleton = () => (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-950">
-        <div
-            className="pd-page mx-auto max-w-250 px-5 pt-6 pb-10 sm:px-8 sm:pt-8 sm:pb-14 lg:px-12 lg:pt-10 lg:pb-16 xl:px-0"
-            role="status"
-            aria-busy="true"
-            aria-label="Loading project details"
-        >
-            <span className="pd-back" style={{ visibility: "hidden" }}>
-                <i className="ti ti-arrow-left" aria-hidden="true"></i>
-                Back to projects
+      <main className="mx-auto max-w-5xl space-y-8 px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
+        {/* Case Study Hero Card */}
+        <section className="reveal-on-mount rounded-2xl border border-zinc-800/90 bg-[#111113] p-6 sm:p-8">
+          <div className="flex flex-wrap items-center gap-2.5">
+            <span className="inline-flex items-center gap-1.5 rounded-md border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 font-mono text-[11px] font-semibold text-emerald-400">
+              <CheckCircle2 className="h-3.5 w-3.5" />
+              [ PASS · {project.qaBadge} ]
             </span>
+            <span className="rounded-md border border-zinc-800 bg-[#18181B] px-2.5 py-1 font-mono text-[11px] text-zinc-400">
+              {project.subtitle}
+            </span>
+          </div>
 
-            <div className="pd-hero rounded-xl border border-gray-200 bg-white dark:border-gray-800 dark:bg-gray-900">
-                <div className="pd-hero-top">
-                    <div style={{ flex: 1 }}>
-                        <div className="pd-skel pd-skel-title" />
-                        <div className="pd-skel pd-skel-summary" />
-                        <div className="pd-skel pd-skel-summary-short" />
-                    </div>
-                    <div className="pd-skel pd-skel-badge" />
+          <h1 className="mt-4 text-2xl font-bold tracking-tight text-zinc-50 sm:text-4xl">
+            {project.title}
+          </h1>
+
+          <p className="mt-3 max-w-3xl text-sm leading-relaxed text-zinc-400 sm:text-base">
+            {project.overview}
+          </p>
+
+          <div className="mt-5 flex flex-wrap gap-2">
+            {project.tags.map((tag) => (
+              <span
+                key={tag}
+                className="rounded-md border border-zinc-800 bg-[#18181B] px-2.5 py-1 font-mono text-[11px] text-zinc-300"
+              >
+                {tag}
+              </span>
+            ))}
+          </div>
+        </section>
+
+        {/* 3-Column Stat Strip */}
+        <Reveal className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+          <StatCard label="MY ROLE" value={project.role.title} />
+          <StatCard label="ARCHITECTURE" value={project.architectureSummary} />
+          <StatCard label="VERIFICATION" value={project.verificationSummary} accent />
+        </Reveal>
+
+        {/* Purpose & Role Summary */}
+        <Reveal className="grid grid-cols-1 gap-4 md:grid-cols-2">
+          <div className="rounded-2xl border border-zinc-800/90 bg-[#111113] p-6">
+            <h2 className="font-mono text-xs font-semibold tracking-widest text-emerald-400">
+              PURPOSE
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-zinc-400">{project.purpose}</p>
+          </div>
+
+          <div className="rounded-2xl border border-zinc-800/90 bg-[#111113] p-6">
+            <h2 className="font-mono text-xs font-semibold tracking-widest text-emerald-400">
+              ROLE &amp; OWNERSHIP
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-zinc-400">{project.role.summary}</p>
+          </div>
+        </Reveal>
+
+        {/* Technical Challenges & QA Edge Cases + Tech Stack Breakdown */}
+        <Reveal className="grid grid-cols-1 gap-6 lg:grid-cols-5">
+          <div className="rounded-2xl border border-zinc-800/90 bg-[#111113] p-6 lg:col-span-3">
+            <h2 className="font-mono text-xs font-semibold tracking-widest text-emerald-400">
+              TECHNICAL CHALLENGES &amp; QA EDGE CASES
+            </h2>
+            <div className="mt-4 space-y-4">
+              {project.technicalChallenges.map((challenge) => (
+                <div
+                  key={challenge.title}
+                  className="flex gap-3 rounded-xl border border-zinc-800/80 bg-[#151518] p-4"
+                >
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
+                  <div>
+                    <h3 className="text-sm font-semibold text-zinc-100">{challenge.title}</h3>
+                    <p className="mt-1 text-xs leading-relaxed text-zinc-400">
+                      {challenge.description}
+                    </p>
+                  </div>
                 </div>
-                <div className="pd-pills">
-                    <div className="pd-skel pd-skel-pill" />
-                    <div className="pd-skel pd-skel-pill" />
-                    <div className="pd-skel pd-skel-pill" />
-                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="rounded-2xl border border-zinc-800/90 bg-[#111113] p-6 lg:col-span-2">
+            <h2 className="font-mono text-xs font-semibold tracking-widest text-emerald-400">
+              TECH STACK BREAKDOWN
+            </h2>
+            <div className="mt-4 space-y-5">
+              <StackGroup label="Frontend" items={project.techStack.frontend} />
+              <StackGroup label="Backend" items={project.techStack.backend} />
+              <StackGroup label="QA & Deployment" items={project.techStack.qaAndDeployment} accent />
             </div>
 
-            <div className="pd-stat-grid">
-                <div className="pd-stat">
-                    <p className="pd-stat-label">My role</p>
-                    <div className="pd-skel pd-skel-stat-value" />
-                </div>
-                <div className="pd-stat">
-                    <p className="pd-stat-label">Architecture</p>
-                    <div className="pd-skel pd-skel-stat-value" />
-                </div>
+            {project.architecture.length > 0 && (
+              <div className="mt-6 border-t border-zinc-800/80 pt-5">
+                <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-zinc-500">
+                  Architecture Highlights
+                </p>
+                <ul className="mt-2.5 space-y-1.5 text-xs text-zinc-400">
+                  {project.architecture.map((item) => (
+                    <li key={item} className="flex items-start gap-2">
+                      <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-emerald-400" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
+        </Reveal>
+
+        {/* Key Features */}
+        <Reveal className="rounded-2xl border border-zinc-800/90 bg-[#111113] p-6">
+          <h2 className="font-mono text-xs font-semibold tracking-widest text-emerald-400">
+            KEY FEATURES
+          </h2>
+          <div className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+            {project.keyFeatures.map((feature) => (
+              <div
+                key={feature}
+                className="flex items-center gap-2.5 rounded-xl border border-zinc-800/80 bg-[#151518] px-3.5 py-2.5 text-xs text-zinc-300"
+              >
+                <Check className="h-3.5 w-3.5 shrink-0 text-emerald-400" />
+                <span>{feature}</span>
+              </div>
+            ))}
+          </div>
+        </Reveal>
+
+        {/* Screenshots Gallery with Lightbox */}
+        {screenshots.length > 0 && (
+          <Reveal className="space-y-4">
+            <div className="flex items-center justify-between">
+              <h2 className="font-mono text-xs font-semibold tracking-widest text-emerald-400">
+                SCREENSHOTS
+              </h2>
+              <span className="font-mono text-[11px] text-zinc-500">
+                Click any screen to inspect
+              </span>
             </div>
 
-            <div className="pd-section">
-                <div className="pd-skel pd-skel-section-title" />
-                <div className="pd-skel pd-skel-line" />
-                <div className="pd-skel pd-skel-line" />
-                <div className="pd-skel pd-skel-line" />
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {screenshots.map((shot, index) => (
+                <button
+                  key={shot.label}
+                  type="button"
+                  onClick={() => setLightboxIndex(index)}
+                  className="group flex flex-col overflow-hidden rounded-2xl border border-zinc-800/90 bg-[#111113] text-left transition-all hover:border-emerald-500/40"
+                >
+                  <div className="relative flex h-48 w-full items-center justify-center overflow-hidden bg-[#0B0B0E] p-3">
+                    <img
+                      src={shot.src}
+                      alt={shot.label}
+                      loading="lazy"
+                      className="h-full w-full rounded object-contain transition-transform duration-300 group-hover:scale-[1.03]"
+                    />
+                    <span className="absolute right-2.5 top-2.5 flex h-7 w-7 items-center justify-center rounded-lg border border-zinc-700/80 bg-zinc-900/80 text-zinc-300 opacity-0 transition-opacity group-hover:opacity-100">
+                      <Maximize2 className="h-3.5 w-3.5" />
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between border-t border-zinc-800/80 px-4 py-2.5">
+                    <span className="font-mono text-xs text-zinc-300">{shot.label}</span>
+                    <span className="font-mono text-[10px] text-zinc-500">
+                      0{index + 1}
+                    </span>
+                  </div>
+                </button>
+              ))}
+            </div>
+          </Reveal>
+        )}
+
+        {/* What I Learned & Future Improvements */}
+        <Reveal className="grid grid-cols-1 gap-4 md:grid-cols-2">
+          <div className="rounded-2xl border border-zinc-800/90 bg-[#111113] p-6">
+            <h2 className="font-mono text-xs font-semibold tracking-widest text-emerald-400">
+              WHAT I LEARNED
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-zinc-400">{project.whatILearned}</p>
+          </div>
+
+          <div className="rounded-2xl border border-zinc-800/90 bg-[#111113] p-6">
+            <h2 className="font-mono text-xs font-semibold tracking-widest text-emerald-400">
+              FUTURE IMPROVEMENTS
+            </h2>
+            <ul className="mt-3 space-y-2 text-sm text-zinc-400">
+              {project.futureImprovements.map((item) => (
+                <li key={item} className="flex items-start gap-2.5">
+                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-zinc-600" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </Reveal>
+      </main>
+
+      {/* Lightbox Modal */}
+      {lightboxIndex !== null && screenshots[lightboxIndex] && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4 backdrop-blur-sm"
+          role="dialog"
+          aria-modal="true"
+          aria-label={screenshots[lightboxIndex].label}
+          onClick={() => setLightboxIndex(null)}
+        >
+          <div
+            className="relative flex max-h-[90vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-zinc-800 bg-[#111113] shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between border-b border-zinc-800 px-4 py-3">
+              <span className="font-mono text-xs text-zinc-200">
+                {screenshots[lightboxIndex].label}{" "}
+                <span className="text-zinc-500">
+                  ({lightboxIndex + 1} / {screenshots.length})
+                </span>
+              </span>
+              <button
+                type="button"
+                onClick={() => setLightboxIndex(null)}
+                aria-label="Close lightbox"
+                className="rounded-lg p-1.5 text-zinc-400 transition-colors hover:bg-zinc-800 hover:text-white"
+              >
+                <X className="h-4 w-4" />
+              </button>
             </div>
 
-            <div className="pd-section">
-                <div className="pd-skel pd-skel-section-title" />
-                <div className="pd-feature-grid">
-                    <div className="pd-skel pd-skel-feature" />
-                    <div className="pd-skel pd-skel-feature" />
-                    <div className="pd-skel pd-skel-feature" />
-                    <div className="pd-skel pd-skel-feature" />
-                </div>
-            </div>
+            <div className="relative flex flex-1 items-center justify-center bg-[#09090B] p-4">
+              <img
+                src={screenshots[lightboxIndex].src}
+                alt={screenshots[lightboxIndex].label}
+                className="max-h-[75vh] w-auto rounded object-contain"
+              />
 
-            <div className="pd-section">
-                <div className="pd-skel pd-skel-section-title" />
-                <div className="pd-screenshot-grid">
-                    <div className="pd-skel pd-skel-screenshot" />
-                    <div className="pd-skel pd-skel-screenshot" />
-                </div>
+              {screenshots.length > 1 && (
+                <>
+                  <button
+                    type="button"
+                    aria-label="Previous screenshot"
+                    onClick={() =>
+                      setLightboxIndex(
+                        (lightboxIndex - 1 + screenshots.length) % screenshots.length
+                      )
+                    }
+                    className="absolute left-3 flex h-10 w-10 items-center justify-center rounded-full border border-zinc-700 bg-zinc-900/90 text-zinc-200 transition-colors hover:border-emerald-500/50 hover:text-emerald-400"
+                  >
+                    <ChevronLeft className="h-5 w-5" />
+                  </button>
+                  <button
+                    type="button"
+                    aria-label="Next screenshot"
+                    onClick={() => setLightboxIndex((lightboxIndex + 1) % screenshots.length)}
+                    className="absolute right-3 flex h-10 w-10 items-center justify-center rounded-full border border-zinc-700 bg-zinc-900/90 text-zinc-200 transition-colors hover:border-emerald-500/50 hover:text-emerald-400"
+                  >
+                    <ChevronRight className="h-5 w-5" />
+                  </button>
+                </>
+              )}
             </div>
+          </div>
         </div>
+      )}
     </div>
+  );
+};
+
+const StatCard = ({
+  label,
+  value,
+  accent,
+}: {
+  label: string;
+  value: string;
+  accent?: boolean;
+}) => (
+  <div className="rounded-2xl border border-zinc-800/90 bg-[#111113] p-5">
+    <p className="font-mono text-[11px] font-semibold tracking-widest text-zinc-500">{label}</p>
+    <p
+      className={`mt-1.5 text-sm font-semibold ${accent ? "text-emerald-400" : "text-zinc-100"}`}
+    >
+      {value}
+    </p>
+  </div>
 );
+
+const StackGroup = ({
+  label,
+  items,
+  accent,
+}: {
+  label: string;
+  items: string[];
+  accent?: boolean;
+}) => {
+  if (items.length === 0) return null;
+  return (
+    <div>
+      <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-zinc-500">
+        {label}
+      </p>
+      <div className="mt-2 flex flex-wrap gap-1.5">
+        {items.map((item) => (
+          <span
+            key={item}
+            className={`rounded-md border px-2.5 py-1 font-mono text-[11px] ${
+              accent
+                ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-300"
+                : "border-zinc-800 bg-[#18181B] text-zinc-300"
+            }`}
+          >
+            {item}
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+};

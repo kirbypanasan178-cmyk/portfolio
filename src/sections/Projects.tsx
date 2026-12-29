@@ -1,213 +1,160 @@
-// ProjectsHome.tsx
-"use client";
-
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { Link } from "react-router-dom";
-import "../css/Projects.css";
-import { projectImages } from "../data/projectImages";
+import { ArrowRight, CheckCircle2, ExternalLink } from "lucide-react";
+import { GithubIcon } from "../components/icons/HeroIcon";
+import { Reveal } from "../components/shared/Reveal";
+import { projectList, type ProjectCategory } from "../data/projectsData";
 
-const FolderIcon = ({ className }: { className?: string }) => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className={className}>
-    <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z" />
-  </svg>
-);
-
-const ArrowRightIcon = ({ className }: { className?: string }) => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className={className}>
-    <path d="M5 12h14M13 6l6 6-6 6" />
-  </svg>
-);
-
-const ExternalLinkIcon = ({ className }: { className?: string }) => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className={className}>
-    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-    <path d="M15 3h6v6M10 14 21 3" />
-  </svg>
-);
-
-const GithubIcon = ({ className }: { className?: string }) => (
-  <svg viewBox="0 0 24 24" fill="currentColor" className={className}>
-    <path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49 0-.24-.01-.88-.01-1.72-2.78.62-3.37-1.37-3.37-1.37-.46-1.19-1.11-1.51-1.11-1.51-.91-.63.07-.62.07-.62 1 .07 1.53 1.05 1.53 1.05.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.13-4.56-5.03 0-1.11.39-2.02 1.03-2.73-.1-.26-.45-1.31.1-2.72 0 0 .84-.27 2.75 1.05a9.3 9.3 0 0 1 5 0c1.91-1.32 2.75-1.05 2.75-1.05.55 1.41.2 2.46.1 2.72.64.71 1.03 1.62 1.03 2.73 0 3.91-2.34 4.77-4.57 5.02.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.81 0 .27.18.6.69.49A10.26 10.26 0 0 0 22 12.25C22 6.58 17.52 2 12 2Z" />
-  </svg>
-);
-
-type FeaturedProject = {
-  slug: string;
-  title: string;
-  subtitle?: string;
-  description: string;
-  tags: string[];
-  liveUrl?: string;
-  repoUrl?: string;
-  thumbnail?: string;
-};
-
-// NOTE: verify these slugs/thumbnail keys match your actual projectImages
-// object and the slugs used wherever /project-details/:slug is generated.
-const projects: FeaturedProject[] = [
-  {
-    slug: "pharmacy-e-commerce-system",
-    title: "Pharmacy e-commerce system",
-    subtitle: "(Commission-Based Contract)",
-    description:
-      "A full-stack pharmacy e-commerce and admin platform with inventory management, real payments (PayPal, PayMongo/GCash), and analytics dashboard.",
-    tags: ["MERN", "TypeScript", "Redux Toolkit", "JWT", "REST API", "Redis", "PayMongo", "Jest"],
-    liveUrl: "https://pharmacy-system-nine.vercel.app",
-    repoUrl: "https://github.com/YOUR_USERNAME/pharmacare",
-    thumbnail: projectImages.ecommerce?.thumbnail,
-  },
-  {
-    slug: "coffee-shop-pos-inventory-system",
-    title: "Coffee Shop POS & Inventory System",
-    subtitle: "(Client Project)",
-    description:
-      "A point-of-sale and inventory management system for a coffee shop, covering order processing, stock tracking, and sales reporting.",
-    tags: ["WinForms", "C#", "MySQL"],
-    liveUrl: "",
-    repoUrl: "https://github.com/YOUR_USERNAME/coffee-shop-pos",
-    thumbnail: projectImages.coffeeShop?.thumbnail,
-  },
-  {
-    slug: "smart-irrigation-monitoring-system",
-    title: "Smart Irrigation & Monitoring System",
-    subtitle: "(Thesis Project)",
-    description:
-      "An IoT-connected irrigation system with real-time monitoring and automated watering based on sensor data.",
-    tags: ["IoT", "C#", ".NET MAUI", "Firebase"],
-    liveUrl: "",
-    repoUrl: "https://github.com/YOUR_USERNAME/smart-irrigation",
-    thumbnail: projectImages.monitoring?.thumbnail,
-  },
+const FILTERS: Array<"All" | ProjectCategory> = [
+  "All",
+  "Full-Stack Web",
+  "IoT & Mobile",
+  "Desktop POS",
 ];
 
 export const Projects = () => {
-  const cardRef = useRef<HTMLDivElement>(null);
-  const [isVisible, setIsVisible] = useState(false);
+  const [selectedFilter, setSelectedFilter] = useState<"All" | ProjectCategory>("All");
 
-  useEffect(() => {
-    const node = cardRef.current;
-    if (!node) return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-          observer.unobserve(entry.target);
-        }
-      },
-      { threshold: 0.1, rootMargin: "0px 0px -80px 0px" }
-    );
-
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, []);
+  const filtered =
+    selectedFilter === "All"
+      ? projectList
+      : projectList.filter((project) => project.category === selectedFilter);
 
   return (
-    <div
-      ref={cardRef}
-      id="projects"
-      className={`projects-home-card rounded-2xl border border-gray-200 bg-white p-5 dark:border-gray-800 dark:bg-gray-900 sm:p-6 ${
-        isVisible ? "phc--visible" : ""
-      }`}
-    >
-      <div className="phc-header mb-4 flex items-center gap-2">
-        <FolderIcon className="phc-header-icon h-4 w-4 text-emerald-600 dark:text-emerald-400" />
-        <p className="font-bold text-gray-900 dark:text-gray-50">Projects</p>
-      </div>
+    <section id="projects" className="scroll-mt-20 space-y-5">
+      <Reveal className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+        <div>
+          <h2 className="font-mono text-xs font-semibold tracking-widest text-emerald-400">
+            03 / SELECTED PROJECTS
+          </h2>
+          <p className="mt-1 text-xs text-zinc-500">
+            Shipped systems engineered &amp; verified across web, mobile IoT, and desktop.
+          </p>
+        </div>
 
-      <div className="flex flex-col gap-5">
-        {projects.map((project, index) => (
-          <div
+        {/* Category Filter Pills */}
+        <div className="flex flex-wrap gap-1.5">
+          {FILTERS.map((filter) => {
+            const active = selectedFilter === filter;
+            return (
+              <button
+                key={filter}
+                type="button"
+                onClick={() => setSelectedFilter(filter)}
+                className={`rounded-lg px-3 py-1.5 font-mono text-[11px] transition-colors ${
+                  active
+                    ? "border border-emerald-500/40 bg-emerald-500/15 font-semibold text-emerald-300"
+                    : "border border-zinc-800 bg-[#111113] text-zinc-400 hover:border-zinc-700 hover:text-zinc-200"
+                }`}
+              >
+                {filter}
+              </button>
+            );
+          })}
+        </div>
+      </Reveal>
+
+      <div className="space-y-4">
+        {filtered.map((project) => (
+          <Reveal
             key={project.slug}
-            className="phc-row flex flex-col gap-5 border-b border-gray-100 pb-5 last:border-b-0 last:pb-0 dark:border-gray-800 sm:flex-row"
-            style={{ transitionDelay: isVisible ? `${0.15 + index * 0.12}s` : "0s" }}
+            className="group overflow-hidden rounded-2xl border border-zinc-800/90 bg-[#111113] transition-all duration-200 hover:border-zinc-700 hover:bg-[#141417]"
           >
-            <Link
-              to={`/project-details/${project.slug}`}
-              className="phc-thumb h-44 w-full shrink-0 overflow-hidden rounded-xl border border-gray-200 bg-gray-100 dark:border-gray-800 dark:bg-gray-800 sm:h-auto sm:w-70"
-            >
-              {project.thumbnail ? (
-                <span className="phc-thumb-inner block h-full w-full">
+            <div className="flex flex-col gap-5 p-5 sm:flex-row sm:p-6">
+              {/* Framed Thumbnail */}
+              <Link
+                to={`/project-details/${project.slug}`}
+                className="relative flex aspect-video w-full shrink-0 flex-col overflow-hidden rounded-xl border border-zinc-800 bg-[#0B0B0E] sm:aspect-auto sm:w-60 md:w-64"
+              >
+                <div className="flex items-center gap-1.5 border-b border-zinc-800/80 bg-[#151518] px-3 py-1.5">
+                  <span className="h-2 w-2 rounded-full bg-zinc-700" />
+                  <span className="h-2 w-2 rounded-full bg-zinc-700" />
+                  <span className="h-2 w-2 rounded-full bg-zinc-700" />
+                  <span className="ml-1 truncate font-mono text-[10px] text-zinc-500">
+                    {project.slug}
+                  </span>
+                </div>
+                <div className="flex flex-1 items-center justify-center overflow-hidden p-2">
                   <img
                     src={project.thumbnail}
-                    alt={project.title}
-                    className="phc-thumb-img h-full w-full object-contain!"
+                    alt={project.shortTitle}
+                    className="h-full max-h-40 w-full rounded object-contain transition-transform duration-300 group-hover:scale-[1.03]"
                   />
-                </span>
-              ) : (
-                <div className="flex h-full w-full items-center justify-center text-xs text-gray-500">
-                  Preview unavailable
                 </div>
-              )}
-            </Link>
-
-            <div className="flex flex-1 flex-col">
-              <Link to={`/project-details/${project.slug}`} className="phc-title-link w-fit">
-                <p className="text-base font-bold text-gray-900 dark:text-gray-50">
-                  {project.title}
-                  {project.subtitle && (
-                    <span className="ml-1 font-normal text-gray-500 dark:text-gray-400">
-                      {project.subtitle}
-                    </span>
-                  )}
-                </p>
               </Link>
 
-              <p className="mt-2 text-sm leading-relaxed text-gray-500 dark:text-gray-400">
-                {project.description}
-              </p>
+              {/* Details */}
+              <div className="flex flex-1 flex-col justify-between">
+                <div>
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="font-mono text-[11px] text-zinc-500">{project.subtitle}</span>
+                    <span className="inline-flex items-center gap-1 rounded-md border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 font-mono text-[11px] font-medium text-emerald-400">
+                      <CheckCircle2 className="h-3 w-3" />
+                      {project.qaBadge}
+                    </span>
+                  </div>
 
-              <div className="mt-3 flex flex-wrap gap-1.5">
-                {project.tags.map((tag, tagIndex) => (
-                  <span
-                    key={tag}
-                    className="phc-tag rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-700 dark:bg-emerald-950 dark:text-emerald-400"
-                    style={{
-                      transitionDelay: isVisible
-                        ? `${0.3 + index * 0.12 + tagIndex * 0.035}s`
-                        : "0s",
-                    }}
+                  <Link
+                    to={`/project-details/${project.slug}`}
+                    className="mt-1.5 inline-block text-lg font-bold text-zinc-100 transition-colors hover:text-emerald-400"
                   >
-                    {tag}
-                  </span>
-                ))}
-              </div>
+                    {project.shortTitle}
+                  </Link>
 
-              <div className="mt-4 flex flex-wrap items-center gap-2.5">
-                <Link
-                  to={`/project-details/${project.slug}`}
-                  className="phc-cta inline-flex items-center gap-1.5 rounded-lg border border-gray-200 px-3.5 py-2 text-sm font-medium text-gray-900 dark:border-gray-700 dark:text-gray-100"
-                >
-                  <span className="phc-cta-label">View Details</span>
-                  <ArrowRightIcon className="phc-cta-arrow h-3.5 w-3.5" />
-                </Link>
-                {project.liveUrl && (
-                  <a
-                    href={project.liveUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="phc-link flex items-center gap-1.5 text-sm font-medium text-gray-500 dark:text-gray-400"
+                  <p className="mt-2 text-sm leading-relaxed text-zinc-400">
+                    {project.description}
+                  </p>
+
+                  <div className="mt-3.5 flex flex-wrap gap-1.5">
+                    {project.shortTags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="rounded-md border border-zinc-800 bg-[#18181B] px-2.5 py-0.5 font-mono text-[11px] text-zinc-300"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="mt-5 flex flex-wrap items-center gap-3 border-t border-zinc-800/80 pt-4">
+                  <Link
+                    to={`/project-details/${project.slug}`}
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-700 bg-[#18181B] px-3.5 py-1.5 text-xs font-semibold text-zinc-100 transition-colors hover:border-emerald-500/50 hover:bg-emerald-500/10 hover:text-emerald-300"
                   >
-                    <span className="phc-link-label">Live Demo</span>
-                    <ExternalLinkIcon className="phc-link-icon-external h-3.5 w-3.5" />
-                  </a>
-                )}
-                {project.repoUrl && (
-                  <a
-                    href={project.repoUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="phc-link flex items-center gap-1.5 text-sm font-medium text-gray-500 dark:text-gray-400"
-                  >
-                    <GithubIcon className="phc-link-icon-github h-4 w-4" />
-                    <span className="phc-link-label">View Code</span>
-                  </a>
-                )}
+                    View Case Study
+                    <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                  </Link>
+
+                  {project.website && (
+                    <a
+                      href={project.website}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-400 transition-colors hover:text-emerald-400"
+                    >
+                      Live Demo
+                      <ExternalLink className="h-3.5 w-3.5" />
+                    </a>
+                  )}
+
+                  {project.repoUrl && (
+                    <a
+                      href={project.repoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-400 transition-colors hover:text-zinc-100"
+                    >
+                      <GithubIcon className="h-3.5 w-3.5" />
+                      GitHub
+                    </a>
+                  )}
+                </div>
               </div>
             </div>
-          </div>
+          </Reveal>
         ))}
       </div>
-    </div>
+    </section>
   );
 };

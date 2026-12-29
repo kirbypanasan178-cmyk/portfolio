@@ -1,5 +1,3 @@
-// sections/TechStack.tsx
-import "../css/TechStack.css";
 import {
   SiMongodb,
   SiExpress,
@@ -11,56 +9,96 @@ import {
   SiJest,
   SiSharp,
   SiDotnet,
+  SiPostman,
+  SiMysql,
+  SiFirebase,
 } from "react-icons/si";
+import { Bug, CheckCircle2, ClipboardCheck, ShieldCheck } from "lucide-react";
+import { Reveal } from "../components/shared/Reveal";
 
-const CodeTagIcon = ({ className }: { className?: string }) => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className={className}>
-    <polyline points="16 18 22 12 16 6" />
-    <polyline points="8 6 2 12 8 18" />
-  </svg>
-);
-
-type Tech = {
+type StackItem = {
   name: string;
-  Icon: React.ComponentType<{ style?: React.CSSProperties; className?: string }>;
-  color: string;
+  Icon: React.ComponentType<{ className?: string; style?: React.CSSProperties }>;
+  color?: string;
 };
 
-const techStack: Tech[] = [
+const FULLSTACK_ITEMS: StackItem[] = [
   { name: "MongoDB", Icon: SiMongodb, color: "#47A248" },
-  { name: "Express.js", Icon: SiExpress, color: "#000000" },
+  { name: "Express.js", Icon: SiExpress, color: "#E4E4E7" },
   { name: "React", Icon: SiReact, color: "#61DAFB" },
-  { name: "Node.js", Icon: SiNodedotjs, color: "#339933" },
+  { name: "Node.js", Icon: SiNodedotjs, color: "#5FA04E" },
   { name: "TypeScript", Icon: SiTypescript, color: "#3178C6" },
-  { name: "Redux Toolkit", Icon: SiRedux, color: "#764ABC" },
-  { name: "Redis", Icon: SiRedis, color: "#DC382D" },
-  { name: "Jest", Icon: SiJest, color: "#C21325" },
-  { name: "C#", Icon: SiSharp, color: "#239120" },
-  { name: ".NET MAUI", Icon: SiDotnet, color: "#512BD4" },
+  { name: "Redux Toolkit", Icon: SiRedux, color: "#9A6CE8" },
+  { name: "Redis", Icon: SiRedis, color: "#EF4444" },
+  { name: "MySQL", Icon: SiMysql, color: "#38BDF8" },
+  { name: "Firebase", Icon: SiFirebase, color: "#F59E0B" },
+  { name: "C#", Icon: SiSharp, color: "#4ADE80" },
+  { name: ".NET MAUI", Icon: SiDotnet, color: "#A78BFA" },
+];
+
+const QA_ITEMS: StackItem[] = [
+  { name: "Jest", Icon: SiJest, color: "#F43F5E" },
+  { name: "Postman", Icon: SiPostman, color: "#FB923C" },
+  { name: "API Testing", Icon: CheckCircle2, color: "#10B981" },
+  { name: "Regression QA", Icon: ShieldCheck, color: "#34D399" },
+  { name: "Test Planning", Icon: ClipboardCheck, color: "#38BDF8" },
+  { name: "Bug Reporting", Icon: Bug, color: "#FBBF24" },
 ];
 
 export const TechStack = () => {
   return (
-    <div className="techstack-card techstack-card--intro rounded-2xl border border-gray-200 bg-white p-5 dark:border-gray-800 dark:bg-gray-900 sm:p-6">
-      <p className="mb-4 flex items-center gap-2 font-bold text-gray-900 dark:text-gray-50">
-        <CodeTagIcon className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
-        Tech Stack
-      </p>
+    <section id="stack" className="scroll-mt-20 space-y-4">
+      <Reveal className="flex items-center justify-between">
+        <h2 className="font-mono text-xs font-semibold tracking-widest text-emerald-400">
+          04 / TECH STACK
+        </h2>
+        <span className="font-mono text-[11px] text-zinc-500">DEV &amp; QA TOOLKIT</span>
+      </Reveal>
 
-      <div className="grid grid-cols-4 gap-3 sm:grid-cols-8">
-        {techStack.map((tech, index) => (
-          <div
-            key={tech.name}
-            className="techstack-item techstack-item--intro flex flex-col items-center justify-center gap-2 rounded-xl border border-gray-100 bg-white px-2 py-4 dark:border-gray-800 dark:bg-gray-800/50"
-            style={{ animationDelay: `${120 + index * 45}ms` }}
-          >
-            <tech.Icon className="techstack-icon h-6 w-6" style={{ color: tech.color }} />
-            <span className="text-center text-[11px] font-medium leading-tight text-gray-600 dark:text-gray-400">
-              {tech.name}
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+        {/* Full-Stack Development */}
+        <Reveal className="rounded-2xl border border-zinc-800/90 bg-[#111113] p-5 sm:p-6">
+          <div className="mb-4 flex items-center justify-between">
+            <h3 className="text-sm font-semibold text-zinc-100">Full-Stack Development</h3>
+            <span className="font-mono text-[11px] text-zinc-500">
+              {FULLSTACK_ITEMS.length} tools
             </span>
           </div>
-        ))}
+
+          <div className="flex flex-wrap gap-2">
+            {FULLSTACK_ITEMS.map(({ name, Icon, color }) => (
+              <div
+                key={name}
+                className="inline-flex items-center gap-2 rounded-xl border border-zinc-800 bg-[#18181B] px-3 py-2 text-xs font-medium text-zinc-200 transition-colors hover:border-zinc-700"
+              >
+                <Icon className="h-3.5 w-3.5 shrink-0" style={color ? { color } : undefined} />
+                <span>{name}</span>
+              </div>
+            ))}
+          </div>
+        </Reveal>
+
+        {/* QA & Testing */}
+        <Reveal className="rounded-2xl border border-zinc-800/90 bg-[#111113] p-5 sm:p-6">
+          <div className="mb-4 flex items-center justify-between">
+            <h3 className="text-sm font-semibold text-zinc-100">QA &amp; Testing Toolkit</h3>
+            <span className="font-mono text-[11px] text-emerald-400">PASS</span>
+          </div>
+
+          <div className="flex flex-wrap gap-2">
+            {QA_ITEMS.map(({ name, Icon, color }) => (
+              <div
+                key={name}
+                className="inline-flex items-center gap-2 rounded-xl border border-zinc-800 bg-[#18181B] px-3 py-2 text-xs font-medium text-zinc-200 transition-colors hover:border-emerald-500/40"
+              >
+                <Icon className="h-3.5 w-3.5 shrink-0" style={color ? { color } : undefined} />
+                <span>{name}</span>
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400/80" />
+              </div>
+            ))}
+          </div>
+        </Reveal>
       </div>
-    </div>
+    </section>
   );
 };

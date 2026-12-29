@@ -1,76 +1,37 @@
-// AboutMe.tsx
-"use client";
-
-import { useEffect, useRef, useState } from "react";
-import "../css/About.css";
-
-const UserIcon = ({ className }: { className?: string }) => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className={className}>
-    <circle cx="12" cy="8" r="4" />
-    <path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8" />
-  </svg>
-);
+import { Reveal } from "../components/shared/Reveal";
 
 export const About = () => {
-  const cardRef = useRef<HTMLDivElement>(null);
-  const [isVisible, setIsVisible] = useState(false);
-
-  useEffect(() => {
-    const node = cardRef.current;
-    if (!node) return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-          observer.unobserve(entry.target);
-        }
-      },
-      { threshold: 0.2, rootMargin: "0px 0px -60px 0px" }
-    );
-
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, []);
-
   return (
-    <div
-      id="about"
-      ref={cardRef}
-      className={`about-card h-full rounded-2xl border border-gray-200 bg-white p-5 dark:border-gray-800 dark:bg-gray-900 sm:p-6 ${
-        isVisible ? "about-card--visible" : ""
-      }`}
-    >
-      <p className="mb-3 flex items-center gap-2 font-bold text-gray-900 dark:text-gray-50">
-        <UserIcon className="about-icon h-4 w-4 text-emerald-600 dark:text-emerald-400" />
-        About Me
-      </p>
+    <Reveal className="rounded-2xl border border-zinc-800/90 bg-[#111113] p-6 sm:p-7">
+      <div className="mb-4 flex items-center justify-between gap-2">
+        <h2 className="font-mono text-xs font-semibold tracking-widest text-emerald-400">
+          01 / ABOUT ME
+        </h2>
+        <span className="font-mono text-[11px] text-zinc-500">MERN · QA · CpE</span>
+      </div>
 
-      <div className="space-y-3 text-sm leading-relaxed text-gray-500 dark:text-gray-400">
-        <p className="about-para">
-          I'm a full-stack developer working mainly in the MERN stack. Most
-          of my recent work has gone into{" "}
-          <span className="font-medium text-gray-900 dark:text-gray-100">
-            Pharmacare
-          </span>{" "}
-          — a pharmacy e-commerce and admin platform with real inventory,
-          real payments, and real edge cases to handle.
+      <div className="space-y-3.5 text-sm leading-relaxed text-zinc-400 sm:text-[15px]">
+        <p>
+          I&apos;m a full-stack developer and quality-focused engineer working primarily in the{" "}
+          <span className="font-medium text-zinc-100">MERN stack</span> and{" "}
+          <span className="font-medium text-zinc-100">TypeScript</span>. Most of my recent work has
+          gone into <span className="font-medium text-zinc-100">PharmaLink (Pharmacare)</span> — a
+          B2B pharmacy e-commerce and admin platform with real inventory, real payments, and real
+          production edge cases.
         </p>
-        <p className="about-para">
-          On the backend that's Express and MongoDB/Mongoose, Redis for
-          caching frequently-hit data, and PayPal and PayMongo/GCash wired
-          up side by side with proper webhook handling. On the frontend,
-          React with Redux Toolkit and RTK Query. I write Jest tests as I
-          go, not after.
+        <p>
+          On the backend, I engineer Express &amp; MongoDB APIs, Redis caching and order
+          idempotency, and PayPal/PayMongo webhooks. On the quality side, I write{" "}
+          <span className="font-medium text-zinc-100">Jest unit &amp; API tests</span> as I build
+          and validate contracts and failure paths in{" "}
+          <span className="font-medium text-zinc-100">Postman</span> before shipping.
         </p>
-        <p className="about-para">
-          As a Computer Engineering student, I'm always looking for
-          opportunities to grow as a software developer and
-          to meaningful projects. I'm eager to collaborate with teams,
-          learn from experienced professionals, and create applications
-          that deliver real value to users and businesses.
+        <p>
+          As a Computer Engineering student at the University of Mindanao, I&apos;ve also shipped
+          desktop POS systems and IoT-connected mobile apps—giving me hands-on experience debugging
+          across web, desktop, database, and hardware layers.
         </p>
       </div>
-    </div>
+    </Reveal>
   );
 };
