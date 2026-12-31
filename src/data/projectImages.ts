@@ -17,7 +17,12 @@ import waterUsageSection from "../assets/Monitoring-App_Water-Usage_Section1 - C
 import cabbageHistorySection from "../assets/Monitoring-App_Cabbage-History_Section - Copy.jpeg";
 import homeSection3 from "../assets/Monitoring-App_Home_Section3.jpeg";
 import waterUsageSection2 from "../assets/Monitoring-App_Water-Usage_Section2.jpeg";
-import monitoringThumbnail from "../assets/monitoring_thumbnail.jpg"
+import monitoringThumbnail from "../assets/monitoring_thumbnail.jpg";
+
+import cmsScreenshot from "../assets/qa-projects/CMS.png";
+import dtrDashboardScreenshot from "../assets/qa-projects/DTR-Dashboard.png";
+import flowForgeScreenshot from "../assets/qa-projects/FlowForge.png";
+import qaOfficeScreenshot from "../assets/qa-projects/QA-Office.png";
 
 export const projectImages = {
   ecommerce: {
@@ -28,14 +33,14 @@ export const projectImages = {
     checkout: checkoutSection,
     dashboard: dashboardSection,
     product: productSection,
-    thumbnail: ecommerceThumbnail
+    thumbnail: ecommerceThumbnail,
   },
 
   coffeeShop: {
     menu: menuSection,
     inventory: inventorySection,
     history: historySection,
-  thumbnail: coffeeShopThumbnail,
+    thumbnail: coffeeShopThumbnail,
   },
 
   monitoring: {
@@ -45,5 +50,12 @@ export const projectImages = {
     waterUsage2: waterUsageSection2,
     cabbageHistory: cabbageHistorySection,
     thumbnail: monitoringThumbnail,
+  },
+
+  qaProjects: {
+    cms: cmsScreenshot,
+    dtr: dtrDashboardScreenshot,
+    flowForge: flowForgeScreenshot,
+    qaOffice: qaOfficeScreenshot,
   },
 };

@@ -1,24 +1,28 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, CheckCircle2, ExternalLink } from "lucide-react";
+import { ArrowRight, CheckCircle2, ExternalLink, Star } from "lucide-react";
 import { GithubIcon } from "../components/icons/HeroIcon";
 import { Reveal } from "../components/shared/Reveal";
 import { projectList, type ProjectCategory } from "../data/projectsData";
 
-const FILTERS: Array<"All" | ProjectCategory> = [
+type ProjectFilter = "All" | "Featured" | ProjectCategory;
+
+const FILTERS: ProjectFilter[] = [
   "All",
-  "Full-Stack Web",
-  "IoT & Mobile",
-  "Desktop POS",
+  "Featured",
+  "Full-Stack Dev",
+  "QA & Internship",
 ];
 
 export const Projects = () => {
-  const [selectedFilter, setSelectedFilter] = useState<"All" | ProjectCategory>("All");
+  const [selectedFilter, setSelectedFilter] = useState<ProjectFilter>("All");
 
   const filtered =
     selectedFilter === "All"
       ? projectList
-      : projectList.filter((project) => project.category === selectedFilter);
+      : selectedFilter === "Featured"
+        ? projectList.filter((project) => project.featured)
+        : projectList.filter((project) => project.category === selectedFilter);
 
   return (
     <section id="projects" className="scroll-mt-20 space-y-5">
@@ -28,7 +32,7 @@ export const Projects = () => {
             03 / SELECTED PROJECTS
           </h2>
           <p className="mt-1 text-xs text-zinc-500">
-            Shipped systems engineered &amp; verified across web, mobile IoT, and desktop.
+            Full-stack systems &amp; QA internship projects — top 3 featured first.
           </p>
         </div>
 
@@ -87,7 +91,17 @@ export const Projects = () => {
               <div className="flex flex-1 flex-col justify-between">
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="font-mono text-[11px] text-zinc-500">{project.subtitle}</span>
+                    <div className="flex flex-wrap items-center gap-2">
+                      {project.featured && (
+                        <span className="inline-flex items-center gap-1 rounded-md border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-amber-300">
+                          <Star className="h-2.5 w-2.5 fill-amber-300" />
+                          Top Pick
+                        </span>
+                      )}
+                      <span className="font-mono text-[11px] text-zinc-500">
+                        {project.subtitle}
+                      </span>
+                    </div>
                     <span className="inline-flex items-center gap-1 rounded-md border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 font-mono text-[11px] font-medium text-emerald-400">
                       <CheckCircle2 className="h-3 w-3" />
                       {project.qaBadge}

@@ -7,8 +7,9 @@ const CONTACT_LINKS = {
   email: "kirbypanasan178@gmail.com",
   emailSubject: "Let's Connect",
   emailBody: "Hi Kirby, I'd like to get in touch about...",
-  linkedin: "https://www.linkedin.com/in/kirby-john-panasan-a67172339/",
+  linkedin: "https://www.linkedin.com/in/kirby-panasan-45b2a437b/",
   github: "https://github.com/kirbypanasan178-cmyk",
+  githubAlt: "https://github.com/KiyoshiGamer",
   resume: "/resume.pdf",
 };
 
@@ -105,7 +106,7 @@ export default function ConnectModal({ isOpen, onClose }: ConnectModalProps) {
             Let&apos;s Connect
           </h2>
           <p className="mt-1 text-sm text-zinc-400">
-            Reach out for Full-Stack Developer or QA Engineering opportunities.
+            Reach out for Full-Stack Developer or QA Analyst opportunities.
           </p>
 
           <div className="mt-5 space-y-2.5">
@@ -154,7 +155,7 @@ export default function ConnectModal({ isOpen, onClose }: ConnectModalProps) {
             <ModalLinkRow
               href={CONTACT_LINKS.linkedin}
               title="LinkedIn"
-              subtitle="linkedin.com/in/kirby-john-panasan"
+              subtitle="linkedin.com/in/kirby-panasan-45b2a437b"
               icon={<LinkedinIcon className="h-4 w-4" />}
               onNavigate={closeModal}
             />
@@ -164,6 +165,15 @@ export default function ConnectModal({ isOpen, onClose }: ConnectModalProps) {
               href={CONTACT_LINKS.github}
               title="GitHub"
               subtitle="github.com/kirbypanasan178-cmyk"
+              icon={<GithubIcon className="h-4 w-4" />}
+              onNavigate={closeModal}
+            />
+
+            {/* GitHub (KiyoshiGamer) */}
+            <ModalLinkRow
+              href={CONTACT_LINKS.githubAlt}
+              title="GitHub (KiyoshiGamer)"
+              subtitle="github.com/KiyoshiGamer"
               icon={<GithubIcon className="h-4 w-4" />}
               onNavigate={closeModal}
             />

@@ -19,7 +19,7 @@ export const ContactFooter = ({ onOpenConnect }: ContactFooterProps) => {
               Ready to build &amp; ship reliable software?
             </h2>
             <p className="mt-1 text-sm text-zinc-400">
-              Open to full-time, internship, and commission-based Full-Stack or QA Engineering roles.
+              Open to full-time, internship, and commission-based Full-Stack or QA Analyst roles.
             </p>
           </div>
 

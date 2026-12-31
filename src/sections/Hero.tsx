@@ -64,13 +64,22 @@ export const Hero = () => {
             href="https://github.com/kirbypanasan178-cmyk"
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="GitHub"
+            aria-label="GitHub (kirbypanasan178-cmyk)"
             className="hero-icon-btn flex h-11 w-11 items-center justify-center rounded-full border border-gray-200 text-gray-600 dark:border-gray-700 dark:text-gray-400"
           >
             <GithubIcon className="h-4 w-4" />
           </a>
           <a
-            href="https://www.linkedin.com/in/kirby-john-panasan-a67172339/"
+            href="https://github.com/KiyoshiGamer"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub (KiyoshiGamer)"
+            className="hero-icon-btn flex h-11 w-11 items-center justify-center rounded-full border border-gray-200 text-gray-600 dark:border-gray-700 dark:text-gray-400"
+          >
+            <GithubIcon className="h-4 w-4" />
+          </a>
+          <a
+            href="https://www.linkedin.com/in/kirby-panasan-45b2a437b/"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="LinkedIn"

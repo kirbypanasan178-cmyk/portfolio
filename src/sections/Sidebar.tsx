@@ -118,7 +118,7 @@ export const Sidebar = ({ activeSection, onOpenConnect }: SidebarProps) => {
                 Kirby John Panasan
               </h1>
               <p className="mt-1 font-mono text-xs font-medium tracking-widest text-emerald-400">
-                FULL-STACK DEV · QA ENGINEER
+                FULL-STACK DEV · QA ANALYST
               </p>
             </div>
           </div>
@@ -180,11 +180,14 @@ export const Sidebar = ({ activeSection, onOpenConnect }: SidebarProps) => {
               <Send className="h-3.5 w-3.5" />
               Let&apos;s Connect
             </button>
-            <SocialIconLink href="https://github.com/kirbypanasan178-cmyk" label="GitHub">
+            <SocialIconLink href="https://github.com/kirbypanasan178-cmyk" label="GitHub (kirbypanasan178-cmyk)">
+              <GithubIcon className="h-4 w-4" />
+            </SocialIconLink>
+            <SocialIconLink href="https://github.com/KiyoshiGamer" label="GitHub (KiyoshiGamer)">
               <GithubIcon className="h-4 w-4" />
             </SocialIconLink>
             <SocialIconLink
-              href="https://www.linkedin.com/in/kirby-john-panasan-a67172339/"
+              href="https://www.linkedin.com/in/kirby-panasan-45b2a437b/"
               label="LinkedIn"
             >
               <LinkedinIcon className="h-4 w-4" />
@@ -210,11 +213,14 @@ export const Sidebar = ({ activeSection, onOpenConnect }: SidebarProps) => {
           </button>
 
           <div className="flex items-center gap-2.5">
-            <SocialIconLink href="https://github.com/kirbypanasan178-cmyk" label="GitHub">
+            <SocialIconLink href="https://github.com/kirbypanasan178-cmyk" label="GitHub (kirbypanasan178-cmyk)">
+              <GithubIcon className="h-4 w-4" />
+            </SocialIconLink>
+            <SocialIconLink href="https://github.com/KiyoshiGamer" label="GitHub (KiyoshiGamer)">
               <GithubIcon className="h-4 w-4" />
             </SocialIconLink>
             <SocialIconLink
-              href="https://www.linkedin.com/in/kirby-john-panasan-a67172339/"
+              href="https://www.linkedin.com/in/kirby-panasan-45b2a437b/"
               label="LinkedIn"
             >
               <LinkedinIcon className="h-4 w-4" />

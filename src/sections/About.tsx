@@ -7,29 +7,32 @@ export const About = () => {
         <h2 className="font-mono text-xs font-semibold tracking-widest text-emerald-400">
           01 / ABOUT ME
         </h2>
-        <span className="font-mono text-[11px] text-zinc-500">MERN · QA · CpE</span>
+        <span className="font-mono text-[11px] text-zinc-500">FULL-STACK · QA ANALYST · CpE</span>
       </div>
 
       <div className="space-y-3.5 text-sm leading-relaxed text-zinc-400 sm:text-[15px]">
         <p>
-          I&apos;m a full-stack developer and quality-focused engineer working primarily in the{" "}
-          <span className="font-medium text-zinc-100">MERN stack</span> and{" "}
-          <span className="font-medium text-zinc-100">TypeScript</span>. Most of my recent work has
-          gone into <span className="font-medium text-zinc-100">PharmaLink (Pharmacare)</span> — a
-          B2B pharmacy e-commerce and admin platform with real inventory, real payments, and real
-          production edge cases.
+          I&apos;m a <span className="font-medium text-zinc-100">Full-Stack Developer</span> and{" "}
+          <span className="font-medium text-zinc-100">QA Analyst</span> focused on building
+          reliable web applications and verifying every critical edge case before release. On the
+          development side, I engineered{" "}
+          <span className="font-medium text-zinc-100">PharmaLink (Pharmacare)</span> — a B2B
+          pharmacy e-commerce platform using the MERN stack, TypeScript, Redis caching &amp; order
+          idempotency, and PayPal/PayMongo webhooks, backed by Jest unit/API suites and Postman
+          contract checks.
         </p>
         <p>
-          On the backend, I engineer Express &amp; MongoDB APIs, Redis caching and order
-          idempotency, and PayPal/PayMongo webhooks. On the quality side, I write{" "}
-          <span className="font-medium text-zinc-100">Jest unit &amp; API tests</span> as I build
-          and validate contracts and failure paths in{" "}
-          <span className="font-medium text-zinc-100">Postman</span> before shipping.
+          On the quality side, I built{" "}
+          <span className="font-medium text-zinc-100">QA-Office</span> during my internship — a
+          PERN &amp; Next.js workspace orchestrating a 7-step Playwright E2E pipeline from test case
+          generation to failure diagnostics — and served as QA Analyst for{" "}
+          <span className="font-medium text-zinc-100">Infosoft Internship DTR</span>, validating
+          Face ID clock-in flows, role-based access, and live regression stability.
         </p>
         <p>
           As a Computer Engineering student at the University of Mindanao, I&apos;ve also shipped
-          desktop POS systems and IoT-connected mobile apps—giving me hands-on experience debugging
-          across web, desktop, database, and hardware layers.
+          IoT-connected mobile apps and desktop POS systems — combining hands-on full-stack
+          engineering with structured QA analysis across web, API, database, and hardware layers.
         </p>
       </div>
     </Reveal>
